@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>Profiling Java Applications</title>
+
+  <link rel="stylesheet" type="text/css" href="../_static/revealjs/dist/reveal.css?v=40f0a724" />
+  <link rel="stylesheet" href="../_static/custom.css?v=20260918d" type="text/css" />
+  <link rel="stylesheet" type="text/css" href="../_static/idea.css?v=20260921a" />
+  <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  <script src="../_static/design-tabs.js?v=20260921a"></script>
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+
+<body>
+<div class="reveal">
+<div class="slides" role="main">
+
+<section>
+  <section data-background-color="white" data-background-image="../_static/logo.png"
+           data-background-size="50%" data-background-position="top center"
+           data-background-repeat="no-repeat" class="title-slide">
+    <h1>Profiling Java Applications</h1>
+    <div class="subtitle docutils container">
+      <p><strong>Advanced Programming</strong></p>
+      <p>Liting Zhang</p>
+    </div>
+  </section>
+</section>
+
+
+<section class="frame" id="roadmap">
+<h2>Profiling Workflow</h2>
+<p>VisualVM shows which methods run, which threads wait, and which objects occupy memory.</p>
+<ol>
+<li><p>Choose a <strong>metric</strong> and measure the program before making a change.</p></li>
+<li><p>Follow a slow worker to see where it spends time <strong>executing or waiting</strong>.</p></li>
+<li><p>Investigate <strong>heap growth</strong> by finding which objects stay in memory.</p></li>
+<li><p>Repeat the workload to check whether the <strong>change helped</strong>.</p></li>
+</ol>
+</section>
+
+<section id="measurement">
+<section class="title-slide slide level1"><h1>Measuring Performance</h1></section>
+
+<section class="frame" id="profiling">
+<h2>Profiling and Bottlenecks</h2>
+<p><strong>Profiling</strong> measures what a program does while it runs.</p>
+<ul>
+<li><p>A profile can show which methods did the work or where a thread waited.</p></li>
+<li><p>A memory profile can show which objects still occupy memory.</p></li>
+<li><p>A <strong>workload</strong> is the work you ask the program to do.</p>
+<ul><li><p>The inputs and number of users can change which part limits performance.</p></li></ul></li>
+<li><p>The part that limits performance for that workload is a <strong>bottleneck</strong>.</p></li>
+</ul>
+</section>
+
+<section class="frame" id="latency-throughput">
+<h2>Performance Metrics</h2>
+<p>A <strong>performance metric</strong> is a numerical measure of a program’s speed or resource use.</p>
+<ul>
+<li><p><strong>Latency</strong> is the time from the start of one operation until its result is ready.</p>
+<ul><li><p>Measure a request’s latency in milliseconds.</p></li></ul></li>
+<li><p><strong>Throughput</strong> is the amount of work completed per unit of time.</p>
+<ul><li><p>Count how many requests finish each second.</p></li></ul></li>
+<li><p><strong>Used heap</strong> is the amount of heap memory occupied by Java objects.</p>
+<ul><li><p>Measure it in bytes or megabytes.</p></li></ul></li>
+</ul>
+</section>
+
+<section class="frame" id="choosing-metrics">
+<h2>Choosing a Performance Metric</h2>
+<p><strong>Questions:</strong></p>
+<ul>
+<li><p>Which metric measures how long a user waits for one search result?</p>
+<ul class="fragment" data-fragment-index="0"><li><p><strong>Answer:</strong> Latency, measured from submitting the search until the result appears.</p></li></ul></li>
+<li class="fragment" data-fragment-index="1"><p>A server now finishes 80 requests per second instead of 40. Which metric doubled?</p>
+<ul class="fragment" data-fragment-index="2"><li><p><strong>Answer:</strong> Throughput doubled.</p></li></ul></li>
+<li class="fragment" data-fragment-index="3"><p>Which metric tells you how much heap memory Java objects occupy after each batch?</p>
+<ul class="fragment" data-fragment-index="4"><li><p><strong>Answer:</strong> Used heap, measured at the end of each batch.</p></li></ul></li>
+</ul>
+</section>
+
+<section class="frame" id="baseline">
+<h2>Establish a Baseline</h2>
+<p>A <strong>baseline</strong> is a measurement of the program before you change it.</p>
+<ol>
+<li><p>Choose a workload that reproduces the problem.</p>
+<ul><li><p>Record the input size and the number of workers.</p></li></ul></li>
+<li><p>Define the <strong>measurement interval</strong>.</p>
+<ul><li><p>For latency, start when the operation begins and stop when its result is ready.</p></li></ul></li>
+<li><p>Repeat the measurement to see how much it varies.</p></li>
+<li><p>Keep the expected result so you can check correctness after a change.</p></li>
+</ol>
+</section>
+
+<section class="frame" id="elapsed-cpu">
+<h2>Elapsed Time and CPU Time</h2>
+<p>For an operation handled by one worker, compare two clocks over the same interval.</p>
+<table class="compact">
+<thead><tr><th>Clock</th><th>When it advances</th></tr></thead>
+<tbody>
+<tr><td><p><strong>Elapsed time</strong></p></td><td><p>From start to finish, including time spent waiting.</p></td></tr>
+<tr><td><p><strong>Thread CPU time</strong></p></td><td><p>While that worker executes on a processor.</p></td></tr>
+</tbody></table>
+<ul><li><p>Workers running in parallel can accumulate CPU time during the same elapsed interval.</p></li></ul>
+<p class="fragment" data-fragment-index="0"><strong>Questions:</strong></p>
+<ul>
+<li class="fragment" data-fragment-index="0"><p>A request takes 100 ms and its worker uses 95 ms of CPU time. Was the worker mostly executing or waiting?</p>
+<ul class="fragment" data-fragment-index="1"><li><p><strong>Answer:</strong> Mostly executing. It spent 95 of the 100 ms on the CPU.</p></li></ul></li>
+<li class="fragment" data-fragment-index="2"><p>Which clock keeps advancing while a worker waits for a lock?</p>
+<ul class="fragment" data-fragment-index="3"><li><p><strong>Answer:</strong> Elapsed time keeps advancing during the wait.</p></li></ul></li>
+</ul>
+</section>
+</section>
+
+<section id="cpu">
+<section class="title-slide slide level1"><h1>CPU Profiling</h1></section>
+
+<section class="frame" id="sampling">
+<h2>CPU Sampling</h2>
+<p>A <strong>CPU sampler</strong> repeatedly records thread stacks to estimate which methods use the most CPU time.</p>
+<img src="../_static/images/cop4027/profiling/sampled-call-stack.png" width="980" alt="One sampled stack, read from the top: compare() is executing, search() called compare(), and handleRequest() called search()." />
+<ul>
+<li><p>A <strong>call stack</strong> shows the chain of active method calls on one thread.</p>
+<ul><li><p>The top frame is <code>compare()</code>, the method executing when the sampler recorded the stack.</p></li></ul></li>
+<li><p>A method often at the top of a running worker’s stack is likely using a large share of its CPU time.</p>
+<ul><li><p>A single invocation can appear in many samples.</p></li>
+<li><p>A short invocation can finish between samples.</p></li></ul></li>
+</ul>
+</section>
+
+<section class="frame" id="call-tree">
+<h2>Reading a Call Tree</h2>
+<p>A profiler builds a <strong>call tree</strong> by grouping sampled stacks that share the same callers.</p>
+<img src="../_static/images/cop4027/profiling/call-tree-paths.png" width="990" alt="handleRequest() branches to search() and formatResults(). A further arrow goes from search() to compare()." />
+<ul>
+<li><p>Each arrow points from a caller to the method it calls.</p></li>
+<li><p>On the search branch, <code>handleRequest()</code> calls <code>search()</code>, which calls <code>compare()</code>.</p></li>
+<li><p>On the formatting branch, <code>handleRequest()</code> calls <code>formatResults()</code> directly.</p></li>
+</ul>
+</section>
+
+<section class="frame" id="cpu-check">
+<h2>Self Time and Inclusive Time</h2>
+<p>To find a <strong>hotspot</strong>, look for where the program spends much of its CPU time.</p>
+<ul>
+<li><p><strong>Self time</strong> is the CPU time a method spends executing its own instructions.</p></li>
+<li><p><strong>Inclusive time</strong> also includes CPU time spent in the methods it calls.</p></li>
+</ul>
+<p class="fragment" data-fragment-index="0"><strong>Questions:</strong></p>
+<ul>
+<li class="fragment" data-fragment-index="0"><p>While <code>compare()</code> runs its own code, does the self time go to <code>search()</code> or <code>compare()</code>?</p>
+<ul class="fragment" data-fragment-index="1"><li><p><strong>Answer:</strong> <code>compare()</code> gets the self time.</p></li></ul></li>
+<li class="fragment" data-fragment-index="2"><p>If <code>search()</code> has high inclusive time but little self time, where is most of its CPU work happening?</p>
+<ul class="fragment" data-fragment-index="3"><li><p><strong>Answer:</strong> In the methods it calls, such as <code>compare()</code>.</p></li></ul></li>
+</ul>
+</section>
+
+<section class="frame" id="visualvm-cpu">
+<h2>Reading CPU Samples in VisualVM</h2>
+<p>In <code>ProfileDemo</code>, two workers repeatedly check numbers for primes.</p>
+<img src="../_static/images/cop4027/profiling/thread-cpu.png" width="1390" alt="VisualVM CPU samples. Under Total Time (CPU), CpuBurner-0 and CpuBurner-1 each show 8,206 ms, while main shows 0.0 ms." />
+<ul>
+<li><p>Run <code>ProfileDemo</code> as a <em>Java Application</em> and open its process in VisualVM.</p></li>
+<li><p>Choose <em>Sampler → CPU</em>, collect about ten seconds of samples, then click <em>Snapshot</em>.</p></li>
+<li><p>In the snapshot’s <em>View</em> toolbar, select <em>Forward calls</em>.</p>
+<ul><li><p>Expand a busy worker to look for <code>isPrime()</code> or its spin loop, <code>busyPause()</code>.</p></li></ul></li>
+<li class="fragment" data-fragment-index="0"><p><strong>Question:</strong> Which two threads have the highest <em>Total Time (CPU)</em>?</p>
+<ul class="fragment" data-fragment-index="1"><li><p><strong>Answer:</strong> <code>CpuBurner-0</code> and <code>CpuBurner-1</code> used 8,206 ms each.</p></li></ul></li>
+</ul>
+</section>
+</section>
+
+<section id="threads">
+<section class="title-slide slide level1"><h1>Threads and Waiting</h1></section>
+
+<section class="frame" id="thread-delay">
+<h2>Causes of Thread Delays</h2>
+<p>When elapsed time is long and the worker uses little CPU, follow the thread responsible for the result.</p>
+<ul>
+<li><p>It may be waiting for input, a lock, or another thread to finish.</p></li>
+<li><p>It may be ready to run while other threads use the processors.</p></li>
+<li><p>A wait matters to <strong>latency</strong> when it delays completion of the operation.</p>
+<ul><li><p>An idle worker waiting for new work is usually expected.</p></li></ul></li>
+</ul>
+</section>
+
+<section class="frame" id="states">
+<h2>Reading Java Thread States</h2>
+<p>A <strong>thread state</strong> describes what the Java Virtual Machine (JVM) sees at one moment.</p>
+<table class="compact">
+<thead><tr><th>State during an operation</th><th>How to interpret it</th></tr></thead>
+<tbody>
+<tr><td><p><code class="inline-java">RUNNABLE</code></p></td><td><p>The thread may be running, ready to run, or inside a native I/O call.</p></td></tr>
+<tr><td><p><code class="inline-java">BLOCKED</code></p></td><td><p>The thread is waiting for a monitor, the lock used by <code class="inline-java">synchronized</code>.</p></td></tr>
+<tr><td><p><code class="inline-java">WAITING</code></p></td><td><p>The thread is waiting for another action with no time limit.</p></td></tr>
+<tr><td><p><code class="inline-java">TIMED_WAITING</code></p></td><td><p>The thread is sleeping or waiting with a time limit.</p></td></tr>
+</tbody></table>
+<ul><li><p>For a <code class="inline-java">RUNNABLE</code> worker with little CPU time, check its stack for a blocking I/O call.</p></li></ul>
+</section>
+
+<section class="frame" id="timeline">
+<h2>Locating a Wait</h2>
+<p>A <strong>thread timeline</strong> shows how each worker’s state changes over time.</p>
+<img src="../_static/images/cop4027/profiling/thread-timeline.png" width="1390" alt="VisualVM thread timeline. Near the bottom, LockContender has long light-blue monitor waits interrupted by short yellow intervals." />
+<ul>
+<li><p>Open <em>Threads</em> in the same <code>ProfileDemo</code> run and find <code>LockContender</code>.</p>
+<ul><li><p>Its light-blue intervals mark waits for a monitor.</p></li></ul></li>
+<li><p>Take a <strong>thread dump</strong> during one of those waits to capture thread states and stacks.</p>
+<ul><li><p>The blocked worker’s stack shows where it tried to enter the protected region.</p></li></ul></li>
+</ul>
+</section>
+
+<section class="frame" id="contention">
+<h2>Finding the Lock Owner</h2>
+<p><strong>Lock contention</strong> occurs when threads compete for the same lock.</p>
+<ol>
+<li><p>Under <code>LockContender</code>, find the monitor ID next to <em>waiting to lock</em>.</p></li>
+<li><p>Look for the same ID next to <em>locked</em> under <code>LockHolder</code>.</p></li>
+<li><p>The stack for <code>LockHolder</code> shows it sleeping while it still owns the monitor.</p></li>
+</ol>
+<ul>
+<li class="fragment" data-fragment-index="0"><p><strong>Question:</strong> Why is <code>LockContender</code> blocked while <code>LockHolder</code> sleeps?</p>
+<ul class="fragment" data-fragment-index="1"><li><p><strong>Answer:</strong> <code>LockHolder</code> still owns the monitor that <code>LockContender</code> needs.</p></li></ul></li>
+</ul>
+</section>
+</section>
+
+<section id="memory">
+<section class="title-slide slide level1"><h1>Memory Profiling</h1></section>
+
+<section class="frame" id="heap">
+<h2>Allocation and Garbage Collection</h2>
+<p>To investigate growing memory use, track the heap as the same workload repeats.</p>
+<ul>
+<li><p><strong>Allocation</strong> takes space on the heap for new objects.</p></li>
+<li><p>An object is <strong>reachable</strong> when the running program can still get to it through references.</p></li>
+<li><p><strong>Garbage collection (GC)</strong> can reclaim space occupied by unreachable objects.</p>
+<ul><li><p>Used heap can rise between collections and fall when space is reclaimed.</p></li></ul></li>
+<li><p>In <code>ProfileDemo</code>, <code>MemoryChurner</code> allocates byte arrays and drops half the entries from its list each cycle.</p></li>
+</ul>
+</section>
+
+<section class="frame" id="read-heap">
+<h2>Heap Usage After GC</h2>
+<p>The recorded <em>Used heap</em> curve in VisualVM’s <em>Monitor</em> tab repeatedly falls back to about 70 MB.</p>
+<img src="../_static/images/cop4027/profiling/heap-history.png" width="650" alt="VisualVM heap chart. The used-heap line repeatedly peaks near 200 MB and falls back to about 70 MB over several minutes." />
+<ul>
+<li><p>If GC is costly, check for <strong>allocation churn</strong> from rapidly creating short-lived objects.</p></li>
+<li><p>If the low points rise under the same workload, investigate <strong>retention</strong>.</p>
+<ul>
+<li class="fragment" data-fragment-index="0"><p><strong>Question:</strong> Can GC reclaim a byte array while a reachable list still refers to it?</p>
+<ul class="fragment" data-fragment-index="1"><li><p><strong>Answer:</strong> No. The list keeps the array reachable.</p></li></ul></li>
+</ul></li>
+</ul>
+</section>
+
+<section class="frame" id="dump">
+<h2>Tracing Object References</h2>
+<p>A <strong>heap dump</strong> records objects and the references between them at one moment.</p>
+<ul><li><p>A <strong>GC root</strong> is a starting point from which the JVM traces references.</p></li></ul>
+<div class="flow" role="img" aria-label="A garbage collection root refers to a live object that holds a reference to the retained object.">
+<span class="flow-box">GC root</span><span class="arrow" aria-hidden="true">→</span>
+<span class="flow-box">Object holding a reference</span><span class="arrow" aria-hidden="true">→</span>
+<span class="flow-box">Retained object</span>
+</div>
+<ul>
+<li><p>Compare two dumps to find a group of objects that grew in number or size.</p></li>
+<li><p>Follow an object’s <strong>incoming references</strong> back toward a root.</p>
+<ul><li><p>A memory leak can occur when that path keeps an object alive past its useful lifetime.</p></li></ul></li>
+<li><p>In <code>PreviewHistoryDemo</code>, clearing the history releases the list’s references to all 16 image arrays.</p></li>
+</ul>
+</section>
+</section>
+
+<section id="profiling-summary">
+<section class="title-slide slide level1"><h1>Verifying a Change</h1></section>
+
+<section class="frame" id="verify-change">
+<h2>Comparing Results with the Baseline</h2>
+<p>Compare the time to produce the same member revenue report using a list and a set.</p>
+<ol>
+<li><p>Run <code>ReportProfile</code> in list mode to establish a <strong>baseline</strong>.</p>
+<ul><li><p>After warmup, record the median time for seven reports.</p></li></ul></li>
+<li><p>Run it in set mode with the same 24,000 purchases and 4,000 member IDs.</p></li>
+<li><p>Compare <strong>milliseconds per report</strong> and check that both runs return <strong>4,194,000 cents</strong>.</p></li>
+</ol>
+</section>
+
+<section class="frame" id="select-evidence">
+<h2>Choosing Profiling Evidence</h2>
+<p><strong>Questions:</strong></p>
+<ul>
+<li><p>Which VisualVM tool shows which methods use the most CPU time?</p>
+<ul class="fragment" data-fragment-index="0"><li><p><strong>Answer:</strong> The CPU sampler (<em>Sampler → CPU</em>).</p></li></ul></li>
+<li class="fragment" data-fragment-index="1"><p>A worker is waiting for a lock. What can you capture to see where in the code it is blocked?</p>
+<ul class="fragment" data-fragment-index="2"><li><p><strong>Answer:</strong> Take a thread dump during the wait and read the worker’s stack.</p></li></ul></li>
+<li class="fragment" data-fragment-index="3"><p>Heap usage rises after each batch. What would you compare to find out which types of objects are accumulating?</p>
+<ul class="fragment" data-fragment-index="4"><li><p><strong>Answer:</strong> Compare two heap dumps taken at the ends of different batches.</p></li></ul></li>
+</ul>
+</section>
+
+<section class="frame" id="key-takeaways">
+<h2>Profiling Evidence by Symptom</h2>
+<p>Choose the evidence that explains the symptom you measured.</p>
+<ul>
+<li><p>For a <strong>busy worker</strong>, follow its CPU call tree to the method doing the work.</p></li>
+<li><p>For a <strong>worker waiting on a lock</strong>, find the wait on the timeline and identify the owner in a thread dump.</p></li>
+<li><p>For a <strong>growing heap</strong>, compare low points after GC and trace references to objects that stay alive.</p></li>
+<li><p><strong>After a change</strong>, repeat the same workload, compare the original metric, and check the result is still correct.</p></li>
+</ul>
+</section>
+
+<section class="frame" id="references">
+<h2>Profiling References</h2>
+<ul>
+<li><p><a href="https://visualvm.github.io/features.html">VisualVM</a> lets you sample CPU work, inspect threads, and explore heap dumps.</p></li>
+<li><p><a href="https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshoot-performance-issues-using-jfr.html">JDK Flight Recorder (JFR)</a> records JVM events during a run for later analysis.</p></li>
+<li><p>The <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.State.html">Java thread state reference</a> defines the states reported in a thread dump.</p></li>
+</ul>
+</section>
+
+
+</section>
+
+</div>
+</div>
+
+<script src="../_static/revealjs/dist/reveal.js"></script>
+<script src="../_static/revealjs/plugin/highlight/highlight.js"></script>
+<script src="../_static/revealjs/plugin/math/math.js"></script>
+
+<script>
+  var revealjsConfig = new Object();
+  Object.assign(revealjsConfig, {
+    "disableLayout": true,
+    "controls": true,
+    "progress": true,
+    "hash": true,
+    "center": true,
+    "transition": "slide",
+    "slideNumber": true,
+    "scrollActivationWidth": null,
+    "mouseWheel": false,
+    "width": 800,
+    "height": 540
+  });
+
+  revealjsConfig.plugins = [
+    RevealHighlight,
+    RevealMath,
+  ];
+
+  Reveal.initialize(revealjsConfig);
+</script>
+
+</body>
+</html>

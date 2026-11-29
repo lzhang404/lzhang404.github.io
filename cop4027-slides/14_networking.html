@@ -745,30 +745,30 @@ if (&quot;PING&quot;.equals(request)) {
 </section>
 
 <section class="frame" id="diagnostic-reasoning">
-<h2>Check: A Stalled Conversation</h2>
-<ul>
-<li><p>Both peers read first. Who should send first in this exchange?</p>
+<h2>Check: A Stalled PING Exchange</h2>
+<p>A TCP service replies to <code>PING</code> with <code>PONG</code>. Each message ends with a newline.</p>
+<ol>
+<li><p>Both sides call <code class="inline-java">readLine()</code> after connecting. Which side should send first?</p>
 <ul class="fragment" data-fragment-index="0">
-<li><p>The client sends the request before reading the reply.</p></li>
+<li><p>The client sends <code>PING</code> first so the server can reply.</p></li>
 </ul>
 </li>
-<li class="fragment" data-fragment-index="1"><p>Why does <code class="inline-java">readLine()</code> wait when an open connection has no line ending?</p>
+<li class="fragment" data-fragment-index="1"><p>The client sends <code>PING</code> without a newline and keeps the connection open. What is the server waiting for?</p>
 <ul class="fragment" data-fragment-index="2">
-<li><p>The receiver is waiting for a complete line.</p></li>
+<li><p><code class="inline-java">readLine()</code> is waiting for the newline that completes the message.</p></li>
 </ul>
 </li>
-<li class="fragment" data-fragment-index="3"><p>The sender buffers a complete line. What should it do before waiting for a reply?</p>
+<li class="fragment" data-fragment-index="3"><p>The client writes <code>PING\n</code> to a <code class="inline-java">BufferedWriter</code>. What should it call before it reads the reply?</p>
 <ul class="fragment" data-fragment-index="4">
 <li><p>Call <code class="inline-java">flush()</code> to pass buffered output to the socket.</p></li>
 </ul>
 </li>
-<li class="fragment" data-fragment-index="5"><p>The peer closes without a reply. How should the client handle EOF?</p>
+<li class="fragment" data-fragment-index="5"><p>The client sends its request, but the server stays silent. Which timeout can limit the wait for data?</p>
 <ul class="fragment" data-fragment-index="6">
-<li><p>Report the missing reply.</p></li>
-<li><p>Treat the request’s outcome as unknown.</p></li>
+<li><p>Set a read timeout on the client’s connected socket.</p></li>
 </ul>
 </li>
-</ul>
+</ol>
 </section>
 
 </section>
@@ -1138,34 +1138,30 @@ try (DatagramSocket socket = new DatagramSocket()) {
 </section>
 
 <section class="frame" id="design-check">
-<h2>Check: Networking Decisions</h2>
-<ul>
-<li><p>A TCP read returns part of a message. What should the receiver do?</p>
+<h2>Check: A Shared Counter Service</h2>
+<p>Each connection has its own handler. An <code>ADD</code> command increases one shared counter.</p>
+<ol>
+<li><p>Client A connects and sends nothing. Can the server still process Client B’s <code>ADD</code> command?</p>
 <ul class="fragment" data-fragment-index="0">
-<li><p>Keep reading until the framing rule marks a complete message.</p></li>
+<li><p>Yes. A’s handler waits for input while B’s handler can run.</p></li>
 </ul>
 </li>
-<li class="fragment" data-fragment-index="1"><p>Which thread waits when one client stops sending?</p>
+<li class="fragment" data-fragment-index="1"><p>A and B both send <code>ADD</code>. Which steps must the server protect with the same lock?</p>
 <ul class="fragment" data-fragment-index="2">
-<li><p>That client’s handler thread waits.</p></li>
+<li><p>Update the counter, take a snapshot, and queue it for each client.</p></li>
 </ul>
 </li>
-<li class="fragment" data-fragment-index="3"><p>What limits an idle handler’s wait?</p>
+<li class="fragment" data-fragment-index="3"><p>A sends <code>ADD</code> and the connection closes before an update arrives. Can A tell whether its command ran?</p>
 <ul class="fragment" data-fragment-index="4">
-<li><p>A configured read timeout limits the wait.</p></li>
+<li><p>The outcome is unknown. The server may have changed the counter before the connection closed.</p></li>
 </ul>
 </li>
-<li class="fragment" data-fragment-index="5"><p>How can two handlers safely update the same counter?</p>
+<li class="fragment" data-fragment-index="5"><p>Only organizers may reset the counter. After identifying the caller, what should the server check before applying <code>RESET</code>?</p>
 <ul class="fragment" data-fragment-index="6">
-<li><p>Use an atomic increment, such as <code class="inline-java">incrementAndGet()</code>.</p></li>
+<li><p>Check whether the caller has permission to reset the counter. This is authorization.</p></li>
 </ul>
 </li>
-<li class="fragment" data-fragment-index="7"><p>What can a client conclude when no reply arrives?</p>
-<ul class="fragment" data-fragment-index="8">
-<li><p>The request’s outcome is unknown.</p></li>
-</ul>
-</li>
-</ul>
+</ol>
 </section>
 
 <section class="frame" id="network-contracts">
