@@ -478,8 +478,9 @@ D: [C]</code></pre>
 
         <section class="frame">
           <h2>Breadth-first search</h2>
+          <p>BFS explores in <strong>layers</strong> around the starting vertex.</p>
           <ul>
-            <li><p>BFS explores in <strong>layers</strong>.</p>
+            <li><p>A layer groups vertices by their distance in edges from the start.</p>
               <ul>
                 <li><p>Start at distance 0.</p></li>
                 <li><p>Visit vertices one edge away next.</p></li>
@@ -487,7 +488,8 @@ D: [C]</code></pre>
               </ul>
 
             </li>
-            <li><p>A <strong>FIFO queue</strong> processes earlier discoveries first.</p></li>
+            <li><p><strong>Discovered</strong> means the vertex has entered the queue.</p></li>
+            <li><p><strong>Visited</strong> means the vertex has come off the front.</p></li>
             <li><p>The first discovery gives the minimum edge count.</p>
               <ul>
                 <li><p>Record the predecessor to recover a shortest path.</p></li>
@@ -499,28 +501,19 @@ D: [C]</code></pre>
 
         <section class="frame">
           <h2>BFS steps</h2>
+          <p>The queue holds vertices that have been discovered and are waiting to be visited.</p>
           <ol>
-            <li><p>Enqueue the start vertex.</p>
+            <li><p><strong>Enqueue the start.</strong> Mark it discovered and add it to the back.</p></li>
+            <li><p><strong>Dequeue and visit.</strong> Remove the front vertex and record it in the visit order.</p></li>
+            <li><p>Check each neighbor of the vertex you just visited.</p>
               <ul>
-                <li><p>Mark it discovered as it enters the queue.</p></li>
+                <li><p>If the neighbor is new, mark it discovered and enqueue it.</p></li>
+                <li><p>If it was already discovered, skip it, even if it is still waiting.</p></li>
               </ul>
-
             </li>
-            <li><p>Dequeue the front vertex.</p>
-              <ul>
-                <li><p>Process that vertex.</p></li>
-              </ul>
-
-            </li>
-            <li><p>Enqueue each undiscovered neighbor.</p>
-              <ul>
-                <li><p>Mark each one as it enters the queue.</p></li>
-              </ul>
-
-            </li>
-            <li><p>Repeat until the queue is empty.</p></li>
+            <li><p>After checking all neighbors, repeat from step 2 while the queue is nonempty.</p></li>
           </ol>
-          <p>Marking on enqueue prevents duplicates.</p>
+          <p>A FIFO queue visits vertices in the same order they were discovered.</p>
         </section>
 
         <section class="frame">
@@ -528,29 +521,60 @@ D: [C]</code></pre>
           <div class="sd-row sd-gx-5">
             <div class="sd-col-7">
               <ul>
-                <li><p>Start at <strong>A</strong>.</p></li>
-                <li><p>Enqueue unseen neighbors in A–Z order.</p></li>
+                <li><p>Check neighbors in A–Z order.</p></li>
+                <li><p>On enqueue, replace the dash in that vertex’s slot with its letter.</p></li>
+                <li><p>On dequeue, record the visit. The letter stays in its slot.</p></li>
               </ul>
             </div>
             <div class="sd-col-5">
               <img src="../_static/images/cop3530/graph/BFS.png" alt="Undirected graph with edges A–B, A–C, B–D, C–D, D–E, and D–F." width="500">
             </div>
           </div>
-          <ul>
-            <li><p>The front of the queue is on the left.</p></li>
-          </ul>
           <table class="compact">
-            <thead><tr><th scope="col">Action</th><th scope="col">Queue</th><th scope="col">Discovery order</th></tr></thead>
+            <thead>
+              <tr>
+                <th scope="col">Action</th>
+                <th scope="col">Queue (front at left)</th>
+                <th scope="col"><code>discovered</code> (A–F)</th>
+                <th scope="col">Visit order</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><td>Enqueue A</td><td>[A]</td><td>A</td></tr>
-              <tr><td>Dequeue A. Enqueue B, C.</td><td>[B, C]</td><td>A, B, C</td></tr>
-              <tr><td>Dequeue B. Enqueue D.</td><td>[C, D]</td><td>A, B, C, D</td></tr>
-              <tr><td>Dequeue C. D is already discovered.</td><td>[D]</td><td>A, B, C, D</td></tr>
-              <tr><td>Dequeue D. Enqueue E, F.</td><td>[E, F]</td><td>A, B, C, D, E, F</td></tr>
-              <tr><td>Dequeue E. No new neighbors.</td><td>[F]</td><td>A, B, C, D, E, F</td></tr>
-              <tr><td>Dequeue F. No new neighbors.</td><td>[]</td><td>A, B, C, D, E, F</td></tr>
+              <tr><td>Initialize</td><td>[]</td><td><code>[-, -, -, -, -, -]</code></td><td>—</td></tr>
+              <tr><td>Enqueue A</td><td>[A]</td><td><code>[<strong>A</strong>, -, -, -, -, -]</code></td><td>—</td></tr>
+              <tr><td>Dequeue A</td><td>[]</td><td><code>[A, -, -, -, -, -]</code></td><td>A</td></tr>
+              <tr><td>Enqueue B</td><td>[B]</td><td><code>[A, <strong>B</strong>, -, -, -, -]</code></td><td>A</td></tr>
+              <tr><td>Enqueue C</td><td>[B, C]</td><td><code>[A, B, <strong>C</strong>, -, -, -]</code></td><td>A</td></tr>
+              <tr><td>Dequeue B. Enqueue D.</td><td>[C, D]</td><td><code>[A, B, C, <strong>D</strong>, -, -]</code></td><td>A B</td></tr>
+              <tr><td>Dequeue C. Skip D.</td><td>[D]</td><td><code>[A, B, C, D, -, -]</code></td><td>A B C</td></tr>
+              <tr><td>Dequeue D. Enqueue E, F.</td><td>[E, F]</td><td><code>[A, B, C, D, <strong>E</strong>, <strong>F</strong>]</code></td><td>A B C D</td></tr>
+              <tr><td>Dequeue E</td><td>[F]</td><td><code>[A, B, C, D, E, F]</code></td><td>A B C D E</td></tr>
+              <tr><td>Dequeue F</td><td>[]</td><td><code>[A, B, C, D, E, F]</code></td><td>A B C D E F</td></tr>
             </tbody>
           </table>
+        </section>
+
+        <section class="frame">
+          <h2>BFS implementation</h2>
+          <p>Set <code>discovered[v]</code> on enqueue and append to <code>visitOrder</code> on dequeue.</p>
+          <pre><code class="language-cpp">vector&lt;int&gt; bfs(const Graph&amp; g, int start) {
+    queue&lt;int&gt; q;
+    vector&lt;bool&gt; discovered(g.size(), false);
+    vector&lt;int&gt; visitOrder;
+    discovered[start] = true;
+    q.push(start);
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        visitOrder.push_back(u);  // Visit u on dequeue.
+        for (int v : g.adj[u]) {
+            if (discovered[v]) continue;
+            discovered[v] = true;  // Discover v on enqueue.
+            q.push(v);
+        }
+    }
+    return visitOrder;
+}</code></pre>
         </section>
 
         <section class="frame">
@@ -558,60 +582,35 @@ D: [C]</code></pre>
           <div class="sd-row sd-gx-5">
             <div class="sd-col-7">
               <ul>
-                <li><p>Start at A.</p></li>
-                <li><p>Push unseen neighbors in A–Z order.</p></li>
-                <li><p>Keep the queue front on the left.</p></li>
-                <li><p>Track the queue and seen set after each step.</p></li>
+                <li><p>Start at A. Check neighbors in A–Z order.</p></li>
               </ul>
             </div>
             <div class="sd-col-5">
               <img src="../_static/images/cop3530/graph/bfs_practice.png" alt="Undirected graph with edges A–B, A–C, A–G, B–D, C–D, D–F, and E–G." width="440">
             </div>
           </div>
-          <ul class="fragment" data-fragment-index="0">
-            <li><p><strong>Discovery order</strong> A, B, C, G, D, E, F</p></li>
-          </ul>
           <table class="compact fragment" data-fragment-index="0">
             <thead>
               <tr>
                 <th scope="col">Step</th>
-                <th scope="col">Removed<br>from front</th>
-                <th scope="col">Push unseen neighbors<br>to the back of the queue</th>
-                <th scope="col">Queue after<br>this step</th>
-                <th scope="col">Seen so far</th>
+                <th scope="col">Action</th>
+                <th scope="col">Queue after</th>
+                <th scope="col"><code>discovered</code> (A–G)</th>
+                <th scope="col">Visit order</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Start</th><td>—</td><td>A</td><td>[A]</td><td>{A}</td></tr>
-              <tr><th scope="row">1</th><td>A</td><td>B, C, G</td><td>[B, C, G]</td><td>{A, B, C, G}</td></tr>
-              <tr><th scope="row">2</th><td>B</td><td>D</td><td>[C, G, D]</td><td>{A, B, C, D, G}</td></tr>
-              <tr><th scope="row">3</th><td>C</td><td>—</td><td>[G, D]</td><td>{A, B, C, D, G}</td></tr>
-              <tr><th scope="row">4</th><td>G</td><td>E</td><td>[D, E]</td><td>{A, B, C, D, E, G}</td></tr>
-              <tr><th scope="row">5</th><td>D</td><td>F</td><td>[E, F]</td><td>{A, B, C, D, E, F, G}</td></tr>
-              <tr><th scope="row">6</th><td>E</td><td>—</td><td>[F]</td><td>{A, B, C, D, E, F, G}</td></tr>
-              <tr><th scope="row">7</th><td>F</td><td>—</td><td>[]</td><td>{A, B, C, D, E, F, G}</td></tr>
+              <tr><th scope="row">Init</th><td>Initialize</td><td>[]</td><td><code>[-, -, -, -, -, -, -]</code></td><td>—</td></tr>
+              <tr><th scope="row">Start</th><td>Enqueue A</td><td>[A]</td><td><code>[<strong>A</strong>, -, -, -, -, -, -]</code></td><td>—</td></tr>
+              <tr><th scope="row">1</th><td>Dequeue A. Enqueue B, C, G.</td><td>[B, C, G]</td><td><code>[A, <strong>B</strong>, <strong>C</strong>, -, -, -, <strong>G</strong>]</code></td><td>A</td></tr>
+              <tr><th scope="row">2</th><td>Dequeue B. Enqueue D.</td><td>[C, G, D]</td><td><code>[A, B, C, <strong>D</strong>, -, -, G]</code></td><td>A B</td></tr>
+              <tr><th scope="row">3</th><td>Dequeue C. Skip D.</td><td>[G, D]</td><td><code>[A, B, C, D, -, -, G]</code></td><td>A B C</td></tr>
+              <tr><th scope="row">4</th><td>Dequeue G. Enqueue E.</td><td>[D, E]</td><td><code>[A, B, C, D, <strong>E</strong>, -, G]</code></td><td>A B C G</td></tr>
+              <tr><th scope="row">5</th><td>Dequeue D. Enqueue F.</td><td>[E, F]</td><td><code>[A, B, C, D, E, <strong>F</strong>, G]</code></td><td>A B C G D</td></tr>
+              <tr><th scope="row">6</th><td>Dequeue E</td><td>[F]</td><td><code>[A, B, C, D, E, F, G]</code></td><td>A B C G D E</td></tr>
+              <tr><th scope="row">7</th><td>Dequeue F</td><td>[]</td><td><code>[A, B, C, D, E, F, G]</code></td><td>A B C G D E F</td></tr>
             </tbody>
           </table>
-        </section>
-
-        <section class="frame">
-          <h2>BFS implementation</h2>
-          <p>Mark each neighbor when it enters the queue.</p>
-          <pre><code class="language-cpp">void bfs(const Graph&amp; g, int start) {
-    queue&lt;int&gt; q;
-    vector&lt;bool&gt; seen(g.size(), false);
-    seen[start] = true;
-    q.push(start);
-    while (!q.empty()) {
-        int u = q.front();
-        q.pop();  // Process u here.
-        for (int v : g.adj[u]) {
-            if (seen[v]) continue;
-            seen[v] = true;
-            q.push(v);
-        }
-    }
-}</code></pre>
         </section>
 
         <section class="frame">
@@ -692,84 +691,75 @@ D: [C]</code></pre>
         </section>
 
         <section class="frame">
+          <h2>Iterative DFS implementation</h2>
+          <p>Check for repeat visits when popping an entry.</p>
+          <pre><code class="language-cpp">vector&lt;int&gt; dfs(const Graph&amp; g, int start) {
+    stack&lt;int&gt; pending;
+    vector&lt;bool&gt; visited(g.size(), false);
+    vector&lt;int&gt; visitOrder;
+    pending.push(start);
+    while (!pending.empty()) {
+        int u = pending.top();
+        pending.pop();
+        if (visited[u]) continue;  // Skip a repeat pop.
+        visited[u] = true;
+        visitOrder.push_back(u);   // Visit u on its first pop.
+        for (int v : g.adj[u]) {
+            if (!visited[v]) pending.push(v);
+        }
+    }
+    return visitOrder;
+}</code></pre>
+        </section>
+
+        <section class="frame">
           <h2>Practice tracing iterative DFS</h2>
           <div class="sd-row sd-gx-5">
             <div class="sd-col-7">
               <ul>
                 <li><p>Start at A.</p></li>
                 <li><p>Push unvisited neighbors in A–Z order.</p></li>
-                <li><p>Mark visited on pop.</p></li>
+                <li><p>Record a visit on the first pop of each vertex.</p></li>
                 <li><p>Keep the stack top on the right.</p></li>
-                <li><p>Track the stack and visited set after each step.</p></li>
               </ul>
             </div>
             <div class="sd-col-5">
               <img src="../_static/images/cop3530/graph/bfs_practice.png" alt="Undirected graph with edges A–B, A–C, A–G, B–D, C–D, D–F, and E–G." width="440">
             </div>
           </div>
-          <ul class="fragment" data-fragment-index="0">
-            <li><p><strong>Visit order</strong> A, G, E, C, D, F, B</p></li>
-          </ul>
-          <table class="tight fragment" data-fragment-index="0">
-            <thead>
-              <tr>
-                <th scope="col">Step</th>
-                <th scope="col">Popped<br>from top</th>
-                <th scope="col">Visit / Skip</th>
-                <th scope="col">Pushed onto<br>the stack</th>
-                <th scope="col">Stack after<br>this step</th>
-                <th scope="col">Visited so far</th>
-              </tr>
-            </thead>
+          <table class="compact fragment" data-fragment-index="0">
+            <thead><tr><th scope="col">Action</th><th scope="col">Stack</th><th scope="col">Visit order</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Start</th><td>—</td><td>—</td><td>A</td><td>[A]</td><td>{}</td></tr>
-              <tr><th scope="row">1</th><td>A</td><td>Visit</td><td>B, C, G</td><td>[B, C, G]</td><td>{A}</td></tr>
-              <tr><th scope="row">2</th><td>G</td><td>Visit</td><td>E</td><td>[B, C, E]</td><td>{A, G}</td></tr>
-              <tr><th scope="row">3</th><td>E</td><td>Visit</td><td>—</td><td>[B, C]</td><td>{A, E, G}</td></tr>
-              <tr><th scope="row">4</th><td>C</td><td>Visit</td><td>D</td><td>[B, D]</td><td>{A, C, E, G}</td></tr>
-              <tr><th scope="row">5</th><td>D</td><td>Visit</td><td>B, F</td><td>[B, B, F]</td><td>{A, C, D, E, G}</td></tr>
-              <tr><th scope="row">6</th><td>F</td><td>Visit</td><td>—</td><td>[B, B]</td><td>{A, C, D, E, F, G}</td></tr>
-              <tr><th scope="row">7</th><td>B</td><td>Visit</td><td>—</td><td>[B]</td><td>{A, B, C, D, E, F, G}</td></tr>
-              <tr><th scope="row">8</th><td>B</td><td>Skip</td><td>—</td><td>[]</td><td>{A, B, C, D, E, F, G}</td></tr>
+              <tr><td>Push A</td><td>[A]</td><td>—</td></tr>
+              <tr><td>Pop A. Push B, C, G.</td><td>[B, C, G]</td><td>A</td></tr>
+              <tr><td>Pop G. Push E.</td><td>[B, C, E]</td><td>A, G</td></tr>
+              <tr><td>Pop E. No new neighbors.</td><td>[B, C]</td><td>A, G, E</td></tr>
+              <tr><td>Pop C. Push D.</td><td>[B, D]</td><td>A, G, E, C</td></tr>
+              <tr><td>Pop D. Push B, F.</td><td>[B, B, F]</td><td>A, G, E, C, D</td></tr>
+              <tr><td>Pop F. No new neighbors.</td><td>[B, B]</td><td>A, G, E, C, D, F</td></tr>
+              <tr><td>Pop B. No new neighbors.</td><td>[B]</td><td>A, G, E, C, D, F, B</td></tr>
+              <tr><td>Pop B again. Skip it.</td><td>[]</td><td>A, G, E, C, D, F, B</td></tr>
             </tbody>
           </table>
-        </section>
-
-        <section class="frame">
-          <h2>Iterative DFS implementation</h2>
-          <p>Check for repeat visits when popping an entry.</p>
-          <pre><code class="language-cpp">void dfs(const Graph&amp; g, int start) {
-    stack&lt;int&gt; pending;
-    vector&lt;bool&gt; visited(g.size(), false);
-    pending.push(start);
-    while (!pending.empty()) {
-        int u = pending.top();
-        pending.pop();
-        if (visited[u]) continue;
-        visited[u] = true;
-        // Process u.
-        for (int v : g.adj[u]) {
-            if (!visited[v]) pending.push(v);
-        }
-    }
-}</code></pre>
         </section>
 
         <section class="frame">
           <h2>Recursive DFS implementation</h2>
           <p>Each call explores one unvisited neighbor at a time.</p>
           <pre><code class="language-cpp">void dfsHelper(const Graph&amp; g, int u,
-               vector&lt;bool&gt;&amp; visited) {
+               vector&lt;bool&gt;&amp; visited, vector&lt;int&gt;&amp; visitOrder) {
     visited[u] = true;
-    // Process u.
+    visitOrder.push_back(u);  // Visit u before exploring its neighbors.
     for (int v : g.adj[u]) {
-        if (!visited[v]) dfsHelper(g, v, visited);
+        if (!visited[v]) dfsHelper(g, v, visited, visitOrder);
     }
 }
 
-void dfs(const Graph&amp; g, int start) {
+vector&lt;int&gt; dfs(const Graph&amp; g, int start) {
+    vector&lt;int&gt; visitOrder;
     vector&lt;bool&gt; visited(g.size(), false);
-    dfsHelper(g, start, visited);
+    dfsHelper(g, start, visited, visitOrder);
+    return visitOrder;
 }</code></pre>
           <ul>
             <li><p>Returning from a call backtracks.</p></li>
@@ -807,92 +797,45 @@ void dfs(const Graph&amp; g, int start) {
 
         <section class="frame">
           <h2>Fewest edges and lowest cost</h2>
-          <ul>
-            <li><p>Compare two routes from A to D.</p>
+          <p>With non-negative edge weights, Dijkstra finds the cheapest paths from one source.</p>
+          <div class="sd-row sd-gx-5">
+            <div class="sd-col-7">
+              <p>Compare two routes from A to D.</p>
+              <table class="compact">
+                <thead><tr><th scope="col">Route</th><th scope="col">Edges</th><th scope="col">Total cost</th></tr></thead>
+                <tbody>
+                  <tr><td>A → B → D</td><td><strong>2</strong></td><td>4 + 10 = 14</td></tr>
+                  <tr><td>A → C → E → D</td><td>3</td><td>2 + 3 + 4 = <strong>9</strong></td></tr>
+                </tbody>
+              </table>
               <ul>
-                <li><p><strong>A → B → D</strong> uses 2 edges.</p>
-                  <ul>
-                    <li><p>Total cost is 4 + 10 = <strong>14</strong>.</p></li>
-                  </ul>
-
-                </li>
-                <li><p><strong>A → C → E → D</strong> uses 3 edges.</p>
-                  <ul>
-                    <li><p>Total cost is 2 + 3 + 4 = <strong>9</strong>.</p></li>
-                  </ul>
-
-                </li>
+                <li><p><strong>BFS</strong> chooses the route with fewer edges.</p></li>
+                <li><p><strong>Dijkstra</strong> chooses the cheaper route.</p></li>
               </ul>
-
-            </li>
-            <li><p><strong>BFS</strong> minimizes the number of edges.</p></li>
-            <li><p><strong>Dijkstra’s algorithm</strong> minimizes total cost.</p>
-              <ul>
-                <li><p>Start from one source.</p></li>
-                <li><p>Use non-negative edge weights.</p></li>
-              </ul>
-
-            </li>
-          </ul>
-          <img src="../_static/images/cop3530/graph/dijkstra.png" alt="Directed edges and weights: A to B 4, A to C 2, B to C 5, B to D 10, C to E 3, E to D 4, E to F 2, D to F 11." width="570">
-        </section>
-
-        <section class="frame">
-          <h2>Tentative distances and relaxation</h2>
-          <ul>
-            <li><p>A <strong>tentative distance</strong> is the best cost found so far.</p></li>
-            <li><p><strong>Relax</strong> u → v to test a route to v through u.</p>
-              <ul>
-                <li><p>Compute distance to u plus the edge weight.</p></li>
-                <li><p>Use the smaller distance if the route improves.</p></li>
-                <li><p>Record u as v’s predecessor when the distance improves.</p></li>
-              </ul>
-
-            </li>
-            <li><p>A <strong>min-priority queue</strong> selects the smallest tentative distance.</p>
-              <ul>
-                <li><p>Popping the smallest current entry finalizes its distance.</p></li>
-                <li><p>A competing route must first reach an unfinished vertex.</p></li>
-                <li><p>We already checked exits from finalized vertices.</p></li>
-                <li><p>Non-negative edges cannot lower a route’s cost.</p></li>
-              </ul>
-
-            </li>
-          </ul>
+            </div>
+            <div class="sd-col-5">
+              <img src="../_static/images/cop3530/graph/dijkstra.png" alt="Directed edges and weights: A to B 4, A to C 2, B to C 5, B to D 10, C to E 3, E to D 4, E to F 2, D to F 11." width="640">
+            </div>
+          </div>
         </section>
 
         <section class="frame">
           <h2>Dijkstra’s algorithm steps</h2>
+          <p>A <strong>tentative distance</strong> is the lowest cost found so far.</p>
           <ol>
-            <li><p>Initialize the distances.</p>
+            <li><p>Set the source distance to 0 and all others to ∞. Push (0, source).</p></li>
+            <li><p>Pop the pair (d, u) with the smallest distance from the min-priority queue.</p>
               <ul>
-                <li><p>Set the source to 0.</p></li>
-                <li><p>Set all other distances to ∞.</p></li>
-                <li><p>Push (0, source).</p></li>
+                <li><p>If d differs from <code class="inline">dist[u]</code>, skip this <strong>stale entry</strong> and return to the queue.</p></li>
+                <li><p>Otherwise, u’s distance is <strong>final</strong>. Non-negative edges cannot make a later route cheaper.</p></li>
               </ul>
-
             </li>
-            <li><p>Pop the smallest entry (d, u).</p>
+            <li><p><strong>Relax</strong> each outgoing edge u → v. Try the cost d + weight(u, v).</p>
               <ul>
-                <li><p>Skip a <strong>stale</strong> entry if d differs from the current distance to u.</p></li>
+                <li><p>If the cost improves, update <code class="inline">dist[v]</code>, set <code class="inline">prev[v] = u</code>, and push (new cost, v).</p></li>
               </ul>
-
             </li>
-            <li><p>Finalize u.</p>
-              <ul>
-                <li><p>Relax each outgoing edge.</p></li>
-                <li><p>Save each better distance.</p></li>
-                <li><p>Update its predecessor.</p></li>
-                <li><p>Push the new entry.</p></li>
-              </ul>
-
-            </li>
-            <li><p>Repeat until the queue is empty.</p>
-              <ul>
-                <li><p>Unreachable vertices keep distance ∞.</p></li>
-              </ul>
-
-            </li>
+            <li><p>Repeat from step 2 until the queue is empty.</p></li>
           </ol>
         </section>
 
@@ -901,7 +844,7 @@ void dfs(const Graph&amp; g, int start) {
           <div class="sd-row sd-gx-5">
             <div class="sd-col-7">
               <ul>
-                <li><p>Start at A with distance 0.</p></li>
+                <li><p>Start at A with distance 0. Push (0,A) into the priority queue.</p></li>
                 <li><p>Set every other distance to ∞.</p></li>
                 <li><p>No vertex has a predecessor yet.</p></li>
                 <li><p><strong>✓</strong> marks a finalized distance.</p></li>
@@ -913,7 +856,7 @@ void dfs(const Graph&amp; g, int start) {
             </div>
           </div>
           <ul>
-            <li><p><strong>Priority queue in pop order</strong></p>
+            <li><p>In each queue shown, the entry on the <strong>left</strong> is the next one to pop.</p>
               <ul>
                 <li><p>[(0,A)]</p></li>
               </ul>
@@ -933,11 +876,12 @@ void dfs(const Graph&amp; g, int start) {
           <div class="sd-row sd-gx-5">
             <div class="sd-col-7">
               <ul>
+                <li><p><strong>Queue before pop</strong> [(0,A)]</p></li>
                 <li><p>Pop (0,A) to finalize A.</p></li>
-                <li><p>Relax A’s outgoing edges.</p>
+                <li><p>Start with cost 0 at A.</p>
                   <ul>
-                    <li><p>A → B gives 0 + 4 = 4.</p></li>
-                    <li><p>A → C gives 0 + 2 = 2.</p></li>
+                    <li><p>The edge A → B has weight 4, so B’s distance is 0 + 4 = 4. Push (4,B).</p></li>
+                    <li><p>The edge A → C has weight 2, so C’s distance is 0 + 2 = 2. Push (2,C).</p></li>
                   </ul>
                 </li>
               </ul>
@@ -947,7 +891,7 @@ void dfs(const Graph&amp; g, int start) {
             </div>
           </div>
           <ul>
-            <li><p><strong>Priority queue in pop order</strong></p>
+            <li><p><strong>Queue after updates</strong></p>
               <ul>
                 <li><p>[(2,C), (4,B)]</p></li>
               </ul>
@@ -967,8 +911,10 @@ void dfs(const Graph&amp; g, int start) {
           <div class="sd-row sd-gx-5">
             <div class="sd-col-7">
               <ul>
-                <li><p>Pop (2,C) to finalize C.</p></li>
-                <li><p>C → E gives 2 + 3 = 5.</p></li>
+                <li><p><strong>Queue before pop</strong> [(2,C), (4,B)]</p></li>
+                <li><p>Pop (2,C) to finalize C. The path A → C costs 2.</p></li>
+                <li><p>The edge C → E has weight 3.</p></li>
+                <li><p>The path A → C → E costs 2 + 3 = 5. Push (5,E).</p></li>
               </ul>
             </div>
             <div class="sd-col-5">
@@ -976,7 +922,7 @@ void dfs(const Graph&amp; g, int start) {
             </div>
           </div>
           <ul>
-            <li><p><strong>Priority queue in pop order</strong></p>
+            <li><p><strong>Queue after updates</strong></p>
               <ul>
                 <li><p>[(4,B), (5,E)]</p></li>
               </ul>
@@ -996,13 +942,14 @@ void dfs(const Graph&amp; g, int start) {
           <div class="sd-row sd-gx-5">
             <div class="sd-col-7">
               <ul>
-                <li><p>Pop (4,B) to finalize B.</p></li>
-                <li><p>Test B → C.</p>
+                <li><p><strong>Queue before pop</strong> [(4,B), (5,E)]</p></li>
+                <li><p>Pop (4,B) to finalize B. The path A → B costs 4.</p></li>
+                <li><p>The edge B → C has weight 5.</p>
                   <ul>
-                    <li><p>4 + 5 = 9 exceeds C’s distance of 2.</p></li>
+                    <li><p>A → B → C costs 4 + 5 = 9. Keep C’s distance of 2.</p></li>
                   </ul>
                 </li>
-                <li><p>B → D gives 4 + 10 = 14.</p></li>
+                <li><p>The edge B → D adds 10, so A → B → D costs 4 + 10 = 14. Push (14,D).</p></li>
               </ul>
             </div>
             <div class="sd-col-5">
@@ -1010,7 +957,7 @@ void dfs(const Graph&amp; g, int start) {
             </div>
           </div>
           <ul>
-            <li><p><strong>Priority queue in pop order</strong></p>
+            <li><p><strong>Queue after updates</strong></p>
               <ul>
                 <li><p>[(5,E), (14,D)]</p></li>
               </ul>
@@ -1030,13 +977,14 @@ void dfs(const Graph&amp; g, int start) {
           <div class="sd-row sd-gx-5">
             <div class="sd-col-7">
               <ul>
-                <li><p>Pop (5,E) to finalize E.</p></li>
-                <li><p>Relax E → D.</p>
+                <li><p><strong>Queue before pop</strong> [(5,E), (14,D)]</p></li>
+                <li><p>Pop (5,E) to finalize E. The path A → C → E costs 5.</p></li>
+                <li><p>The edge E → D has weight 4.</p>
                   <ul>
-                    <li><p>5 + 4 = 9 improves on 14.</p></li>
+                    <li><p>A → C → E → D costs 5 + 4 = 9. Lower D’s distance from 14 to 9. Push (9,D).</p></li>
                   </ul>
                 </li>
-                <li><p>E → F gives 5 + 2 = 7.</p></li>
+                <li><p>The edge E → F adds 2, so A → C → E → F costs 5 + 2 = 7. Push (7,F).</p></li>
               </ul>
             </div>
             <div class="sd-col-5">
@@ -1044,7 +992,7 @@ void dfs(const Graph&amp; g, int start) {
             </div>
           </div>
           <ul>
-            <li><p><strong>Priority queue in pop order</strong></p>
+            <li><p><strong>Queue after updates</strong></p>
               <ul>
                 <li><p>[(7,F), (9,D), (14,D stale)]</p></li>
               </ul>
@@ -1060,21 +1008,16 @@ void dfs(const Graph&amp; g, int start) {
         </section>
 
         <section class="frame">
-          <h2>Dijkstra trace finishes with F and D</h2>
+          <h2>Dijkstra trace finalizes F</h2>
           <div class="sd-row sd-gx-5">
             <div class="sd-col-7">
               <ul>
+                <li><p><strong>Queue before pop</strong> [(7,F), (9,D), (14,D)]</p></li>
                 <li><p>Pop (7,F) to finalize F.</p>
                   <ul>
-                    <li><p>F has no outgoing edges.</p></li>
+                    <li><p>F has no outgoing edges, so push nothing.</p></li>
                   </ul>
                 </li>
-                <li><p>Pop (9,D) to finalize D.</p>
-                  <ul>
-                    <li><p>D → F gives 9 + 11 = 20, so F stays at 7.</p></li>
-                  </ul>
-                </li>
-                <li><p>Skip stale (14,D) because D’s distance is 9.</p></li>
               </ul>
             </div>
             <div class="sd-col-5">
@@ -1082,11 +1025,38 @@ void dfs(const Graph&amp; g, int start) {
             </div>
           </div>
           <ul>
-            <li><p><strong>Priority queue in pop order</strong></p>
+            <li><p><strong>Queue after updates</strong> [(9,D), (14,D)]</p></li>
+          </ul>
+          <table class="compact">
+            <thead><tr><th scope="col">Vertex</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Distance</th><td>0 ✓</td><td>4 ✓</td><td>2 ✓</td><td>9</td><td>5 ✓</td><td>7 ✓</td></tr>
+              <tr><th scope="row">Predecessor</th><td>—</td><td>A</td><td>A</td><td>E</td><td>C</td><td>E</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="frame">
+          <h2>Dijkstra trace finishes with D</h2>
+          <div class="sd-row sd-gx-5">
+            <div class="sd-col-7">
               <ul>
-                <li><p>[]</p></li>
+                <li><p><strong>Queue before pop</strong> [(9,D), (14,D)]</p></li>
+                <li><p>Pop (9,D) to finalize D. The path A → C → E → D costs 9.</p>
+                  <ul>
+                    <li><p>D → F adds 11. The route through D costs 9 + 11 = 20. Keep F at 7 and push nothing.</p></li>
+                  </ul>
+                </li>
+                <li><p><strong>Queue before pop</strong> [(14,D)]</p></li>
+                <li><p>Pop (14,D). D’s distance is 9, so 14 is <strong>stale</strong>. Skip D’s edges and <code class="inline">continue</code>.</p></li>
               </ul>
-            </li>
+            </div>
+            <div class="sd-col-5">
+              <img src="../_static/images/cop3530/graph/dijkstra.png" alt="Directed edges and weights: A to B 4, A to C 2, B to C 5, B to D 10, C to E 3, E to D 4, E to F 2, D to F 11." width="640">
+            </div>
+          </div>
+          <ul>
+            <li><p><strong>Queue after the last pop</strong> [] (empty, so stop)</p></li>
           </ul>
           <table class="compact">
             <thead><tr><th scope="col">Vertex</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
@@ -1098,87 +1068,32 @@ void dfs(const Graph&amp; g, int start) {
         </section>
 
         <section class="frame">
-          <h2>Reconstructing the shortest paths</h2>
-          <ul>
-            <li><p>Follow predecessors from the destination back to A.</p>
-              <ul>
-                <li><p>For D, the predecessor chain is D, E, C, A.</p></li>
-              </ul>
-
-            </li>
-            <li><p>Reverse the vertex order to read the path from A.</p></li>
-          </ul>
-          <table class="compact">
-            <thead><tr><th scope="col">Destination</th><th scope="col">Distance from A</th><th scope="col">Path</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">A</th><td>0</td><td>A</td></tr>
-              <tr><th scope="row">B</th><td>4</td><td>A → B</td></tr>
-              <tr><th scope="row">C</th><td>2</td><td>A → C</td></tr>
-              <tr><th scope="row">D</th><td>9</td><td>A → C → E → D</td></tr>
-              <tr><th scope="row">E</th><td>5</td><td>A → C → E</td></tr>
-              <tr><th scope="row">F</th><td>7</td><td>A → C → E → F</td></tr>
-            </tbody>
-          </table>
-        </section>
-
-        <section class="frame">
-          <h2>Practice tracing Dijkstra</h2>
-          <div class="flex-container">
-            <div class="half">
-              <ul>
-                <li><p>Start at A.</p></li>
-                <li><p>Log the queue after each full step.</p></li>
-                <li><p>Break ties alphabetically.</p></li>
-                <li><p>Find the final distances.</p></li>
-                <li><p>Find each vertex’s predecessor.</p></li>
-              </ul>
+          <h2>Reconstructing a shortest path</h2>
+          <p>A <strong>predecessor</strong> records which vertex leads into a vertex on its cheapest known path.</p>
+          <div class="sd-row sd-gx-5">
+            <div class="sd-col-5">
+              <img src="../_static/images/cop3530/graph/dijkstra.png" alt="Directed edges and weights: A to B 4, A to C 2, B to C 5, B to D 10, C to E 3, E to D 4, E to F 2, D to F 11." width="640">
             </div>
-            <div class="half">
-              <img src="../_static/images/cop3530/graph/dijkstra_practice.png" alt="Directed edges and weights: A to B 3, A to C 3, C to B 2, B to D 6, B to E 5, D to E 4, E to F 2." width="625">
+            <div class="sd-col-7">
+              <table class="compact">
+                <thead><tr><th scope="col">Vertex</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Distance</th><td>0</td><td>4</td><td>2</td><td>9</td><td>5</td><td>7</td></tr>
+                  <tr><th scope="row">Predecessor</th><td>—</td><td>A</td><td>A</td><td>E</td><td>C</td><td>E</td></tr>
+                </tbody>
+              </table>
+              <ol>
+                <li><p>Start at D. Follow <code class="inline">prev</code> back through <strong>E, C, A</strong>.</p></li>
+                <li><p>Reverse the sequence to get <strong>A → C → E → D</strong>, with total cost <strong>9</strong>.</p></li>
+              </ol>
             </div>
           </div>
-          <div class="fragment">
-            <div class="sd-row sd-gx-5">
-              <div class="sd-col-7">
-                <table class="compact">
-                  <caption><strong>Priority queue by step</strong></caption>
-                  <thead><tr><th scope="col">Step</th><th scope="col">Queue after updates (next first)</th></tr></thead>
-                  <tbody>
-                    <tr><td>Initialize</td><td>[(0, A)]</td></tr>
-                    <tr><td>Pop (0, A)</td><td>[(3, B), (3, C)]</td></tr>
-                    <tr><td>Pop (3, B)</td><td>[(3, C), (8, E), (9, D)]</td></tr>
-                    <tr><td>Pop (3, C)</td><td>[(8, E), (9, D)]</td></tr>
-                    <tr><td>Pop (8, E)</td><td>[(9, D), (10, F)]</td></tr>
-                    <tr><td>Pop (9, D)</td><td>[(10, F)]</td></tr>
-                    <tr><td>Pop (10, F)</td><td>[]</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="sd-col-5">
-                <table class="compact">
-                  <caption><strong>Final results from A</strong></caption>
-                  <thead><tr><th scope="col">Vertex</th><th scope="col">Distance</th><th scope="col">Predecessor</th></tr></thead>
-                  <tbody>
-                    <tr><td>A</td><td>0</td><td>—</td></tr>
-                    <tr><td>B</td><td>3</td><td>A</td></tr>
-                    <tr><td>C</td><td>3</td><td>A</td></tr>
-                    <tr><td>D</td><td>9</td><td>B</td></tr>
-                    <tr><td>E</td><td>8</td><td>B</td></tr>
-                    <tr><td>F</td><td>10</td><td>E</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+          <p>An unreachable vertex keeps distance ∞ and has no predecessor.</p>
         </section>
 
         <section class="frame">
           <h2>Dijkstra implementation</h2>
-          <ul>
-            <li><p>The min-heap stores <code class="inline">(distance, vertex)</code> pairs.</p></li>
-            <li><p>The function returns distances.</p></li>
-            <li><p>It records predecessors in <code class="inline">prev</code>.</p></li>
-          </ul>
+          <p>The function returns distances in <code class="inline">dist</code> and records predecessors in <code class="inline">prev</code>.</p>
           <pre><code class="language-cpp">vector&lt;long long&gt; dijkstra(const WeightedGraph&amp; g,
                            int start, vector&lt;int&gt;&amp; prev) {
     vector&lt;long long&gt; dist(g.size(), LLONG_MAX);
@@ -1212,41 +1127,58 @@ void dfs(const Graph&amp; g, int start) {
         </section>
 
         <section class="frame">
-          <h2>Dijkstra time complexity</h2>
-          <ul>
-            <li><p>An adjacency list lets us scan each outgoing edge once.</p></li>
-            <li><p>A binary min-heap holds tentative entries.</p>
-              <ul>
-                <li><p>Relaxations add at most O(E) entries.</p></li>
-                <li><p>On a simple graph, each heap operation costs O(log V).</p></li>
-              </ul>
-
-            </li>
-            <li><p>Adjacency lists plus a min-heap take <strong>O((V + E) log V)</strong>.</p></li>
-            <li><p>Scanning an array for the next vertex takes <strong>O(V²)</strong> overall.</p></li>
-          </ul>
+          <h2>Practice tracing Dijkstra</h2>
+          <p>Start at A and break equal-distance ties alphabetically.</p>
+          <div class="sd-row sd-gx-5">
+            <div class="sd-col-5">
+              <img src="../_static/images/cop3530/graph/dijkstra_practice.png" alt="Directed edges and weights: A to B 3, A to C 3, C to B 2, B to D 6, B to E 5, D to E 4, E to F 2." width="625">
+              <div class="fragment" data-fragment-index="0">
+                <table class="compact">
+                  <thead><tr><th scope="col">Vertex</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Distance</th><td>0</td><td>3</td><td>3</td><td>9</td><td>8</td><td>10</td></tr>
+                    <tr><th scope="row">Predecessor</th><td>—</td><td>A</td><td>A</td><td>B</td><td>B</td><td>E</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="sd-col-7">
+              <p><strong>Question:</strong> After each pop, which distances improve and what is in the queue? Record each vertex’s final distance and predecessor.</p>
+              <div class="fragment" data-fragment-index="0">
+                <p><strong>Answer:</strong></p>
+                <table class="compact">
+                  <thead><tr><th scope="col">Action</th><th scope="col">Distance updates</th><th scope="col">Queue after updates</th></tr></thead>
+                  <tbody>
+                    <tr><td>Push (0, A)</td><td>A = 0</td><td>[(0, A)]</td></tr>
+                    <tr><td>Pop (0, A)</td><td>B = 3, C = 3</td><td>[(3, B), (3, C)]</td></tr>
+                    <tr><td>Pop (3, B)</td><td>D = 9, E = 8</td><td>[(3, C), (8, E), (9, D)]</td></tr>
+                    <tr><td>Pop (3, C)</td><td>—</td><td>[(8, E), (9, D)]</td></tr>
+                    <tr><td>Pop (8, E)</td><td>F = 10</td><td>[(9, D), (10, F)]</td></tr>
+                    <tr><td>Pop (9, D)</td><td>—</td><td>[(10, F)]</td></tr>
+                    <tr><td>Pop (10, F)</td><td>—</td><td>[]</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section class="frame">
-          <h2>When Dijkstra applies</h2>
+          <h2>Running time and weight limits</h2>
+          <p>Dijkstra requires <strong>non-negative edge weights</strong>.</p>
           <ul>
-            <li><p>Dijkstra requires <strong>non-negative weights</strong>.</p>
+            <li><p><strong>Running time</strong> on a simple graph with adjacency lists</p>
               <ul>
-                <li><p>A negative edge can improve an already finalized distance.</p></li>
+                <li><p>Binary min-heap — <strong>O((V + E) log V)</strong> total.</p></li>
+                <li><p>Each edge is checked at most once. Each heap operation costs O(log V).</p></li>
+                <li><p>Repeated array scans — <strong>O(V²)</strong> total.</p></li>
               </ul>
-
             </li>
-            <li><p><strong>Bellman–Ford</strong> supports negative edges.</p>
+            <li><p>A negative edge can lower a finalized distance.</p>
               <ul>
-                <li><p>It can detect a reachable negative cycle.</p></li>
+                <li><p><strong>Bellman–Ford</strong> handles negative edges and detects reachable negative cycles.</p></li>
+                <li><p>Vertices reachable from such a cycle have no finite shortest distance.</p></li>
               </ul>
-
-            </li>
-            <li><p>A reachable negative cycle lets a route keep getting cheaper.</p>
-              <ul>
-                <li><p>Destinations reachable from that cycle have no finite minimum cost.</p></li>
-              </ul>
-
             </li>
           </ul>
         </section>
