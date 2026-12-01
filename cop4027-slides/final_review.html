@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>COP4027 Final Exam Review</title>
+  <link rel="stylesheet" href="../_static/revealjs/dist/reveal.css?v=40f0a724" />
+  <link rel="stylesheet" href="../_static/custom.css?v=20260918d" />
+  <link rel="stylesheet" href="../_static/idea.css?v=20260921a" />
+  <script src="../_static/design-tabs.js?v=20260921a"></script>
+</head>
+<body>
+<div class="reveal"><div class="slides" role="main">
+
+<section>
+  <section class="title-slide" id="cover" data-background-color="white"
+           data-background-image="../_static/logo.png" data-background-position="top center"
+           data-background-repeat="no-repeat" data-background-size="50%">
+    <h1>Final Exam Review</h1>
+  </section>
+</section>
+
+<section>
+  <section class="frame" id="overview">
+    <h2>Final Exam Overview and Rules</h2>
+    <p>The exam lasts <strong>150 minutes</strong>.</p>
+    <ul>
+      <li><p>Answer all 30 questions (28 objective and 2 written) for a total of <strong>100 points</strong>.</p></li>
+    </ul>
+    <table>
+      <thead><tr><th>Coverage</th><th>Weight</th><th>Focus</th></tr></thead>
+      <tbody>
+        <tr><td>Midterm 1 topics</td><td>20%</td><td>Java tools, types, data, and JavaFX</td></tr>
+        <tr><td>Midterm 2 topics</td><td>20%</td><td>Application design, persistence, and REST</td></tr>
+        <tr><td>Concurrency</td><td>30%</td><td>Working safely across threads</td></tr>
+        <tr><td>Networking</td><td>25%</td><td>Client–server communication</td></tr>
+        <tr><td>Profiling</td><td>5%</td><td>Measuring performance</td></tr>
+      </tbody>
+    </table>
+    <ul id="exam-rules">
+      <li><p>Take the exam in <strong>LockDown Browser</strong>.</p></li>
+      <li><p>Any visible electronic device besides the exam computer counts as cheating.</p></li>
+      <li><p>You may bring <strong>one letter-size sheet</strong> (8.5 × 11 inches).</p>
+        <ul><li><p>You may use printed or handwritten notes on both sides.</p></li></ul>
+      </li>
+      <li><p>Write your <strong>Java code</strong> without running it.</p>
+        <ul><li><p>Label each part of both written responses.</p></li></ul>
+      </li>
+    </ul>
+  </section>
+</section>
+
+<section>
+  <section class="frame" id="maven-modules">
+    <h2>Maven and Java Modules</h2>
+    <p><strong>Maven</strong> is a build tool that compiles, tests, and packages Java projects.</p>
+    <ul>
+      <li><p>Maven resolves and downloads the libraries a project needs.</p>
+        <ul>
+          <li><p>Declare the libraries you use directly in <code>pom.xml</code> as <strong>direct dependencies</strong>.</p></li>
+          <li><p>Maven also downloads the libraries they need as <strong>transitive dependencies</strong>.</p></li>
+          <li><p>The <code>test</code> scope makes a library such as JUnit available to test code.</p></li>
+        </ul>
+      </li>
+      <li><p>A <strong>Java module</strong> groups packages and controls which ones other modules can use.</p>
+        <ul>
+          <li><p>The calling module uses <code class="inline-java">requires</code> to read the library module.</p></li>
+          <li><p>The library module uses <code class="inline-java">exports</code> to make a package’s public types accessible.</p></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="frame" id="reflection">
+    <h2>Reflection</h2>
+    <p><strong>Reflection</strong> is Java’s API for inspecting classes and their members at runtime.</p>
+    <ul>
+      <li><p>Use reflection when the class to load is known only while the program is running.</p></li>
+    </ul>
+    <pre><code class="language-java">var type = Class.forName(className).asSubclass(Plugin.class);
+Plugin plugin = type.getConstructor().newInstance();
+plugin.run();</code></pre>
+    <ul>
+      <li><p><code class="inline-java">asSubclass()</code> checks the interface before the plugin is created.</p></li>
+      <li><p>Runtime retention makes an annotation visible to reflection.</p></li>
+    </ul>
+  </section>
+
+  <section class="frame" id="data-formats">
+    <h2>Structured Data Formats</h2>
+    <p>Properties files use flat keys, while JSON, YAML, and XML can represent nested data.</p>
+    <table>
+      <thead><tr><th>Format</th><th>Structure</th><th>Typical use</th></tr></thead>
+      <tbody>
+        <tr><td>Properties</td><td>Flat string keys and values</td><td>Simple settings</td></tr>
+        <tr><td>JSON</td><td>Objects and arrays</td><td>Data exchanged by an API</td></tr>
+        <tr><td>YAML</td><td>Indented mappings and lists</td><td>Nested configuration</td></tr>
+        <tr><td>XML</td><td>Elements and attributes</td><td>Documents validated against a schema (XSD)</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><p>A JSON object can map to a Java class or record.</p></li>
+      <li><p>An array of similar objects can map to a typed list such as <code>List&lt;Book&gt;</code>.</p></li>
+      <li><p>A <code>JsonNode</code> tree lets you read selected fields when the structure varies.</p></li>
+    </ul>
+  </section>
+
+  <section class="frame" id="generics">
+    <h2>Generics and Type Safety</h2>
+    <p>A <strong>generic</strong> class or method uses a type parameter in place of a specific type.</p>
+    <ul><li><p>A <code>List&lt;Integer&gt;</code> accepts integers and rejects strings at compile time.</p></li></ul>
+    <ul>
+      <li><p>A <code>List&lt;Integer&gt;</code> cannot be passed where <code>List&lt;Number&gt;</code> is required.</p>
+        <ul>
+          <li><p><code>List&lt;? extends Number&gt;</code> accepts lists of subtypes for reading numbers.</p></li>
+          <li><p><code>List&lt;? super Integer&gt;</code> accepts lists into which you can write integers.</p></li>
+        </ul>
+      </li>
+      <li><p>A generic method can limit its type parameter with a <strong>bound</strong>.</p>
+        <ul>
+          <li><p><code>&lt;T extends Number&gt;</code> lets the method use <code class="inline-java">Number</code> operations on <code>T</code>.</p></li>
+          <li class="fragment" data-fragment-index="0"><p><strong>Question:</strong> Does <code class="inline-java">Integer</code> satisfy this bound?</p>
+            <ul class="fragment" data-fragment-index="1"><li><p><strong>Answer:</strong> Yes, because <code class="inline-java">Integer</code> extends <code class="inline-java">Number</code>.</p></li></ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+</section>
+
+<section>
+  <section class="frame" id="javafx">
+    <h2>JavaFX Events and Properties</h2>
+    <p><strong>JavaFX</strong> is a toolkit for building event-driven desktop interfaces.</p>
+    <ul>
+      <li><p>An <strong>event handler</strong> runs when the user acts, such as clicking Save.</p></li>
+      <li><p>A <code class="inline-java">FileChooser</code> selects the path that the save handler writes to.</p></li>
+      <li><p>A <strong>listener</strong> runs code when a property changes.</p></li>
+      <li><p>A <strong>binding</strong> keeps a property in sync with another value.</p></li>
+    </ul>
+    <pre><code class="language-java">save.disableProperty().bind(title.textProperty().isEmpty());</code></pre>
+    <ul>
+      <li><p>A worker can use <code class="inline-java">Platform.runLater()</code> to schedule a UI update.</p></li>
+    </ul>
+  </section>
+
+  <section class="frame" id="javafx-mvc">
+    <h2>Desktop MVC</h2>
+    <p><strong>Model–View–Controller (MVC)</strong> divides a user interface into three roles.</p>
+    <table>
+      <thead><tr><th>Role</th><th>Responsibility</th><th>Borrowing a book</th></tr></thead>
+      <tbody>
+        <tr><td>Model</td><td>Holds application state</td><td><code>LoanModel</code> stores the book and borrower.</td></tr>
+        <tr><td>View</td><td>Displays state and controls</td><td>Shows a Borrow button and the current loan.</td></tr>
+        <tr><td>Controller</td><td>Translates input into actions</td><td>Calls <code>LoanService</code> when a reader clicks Borrow.</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><p>In JavaFX, <code class="inline-java">FXMLLoader</code> builds the view’s tree of controls from an FXML file.</p></li>
+      <li><p>An <code>fx:id</code> connects a control to a matching <code class="inline-java">@FXML</code> field in the controller.</p></li>
+      <li><p>Changing the layout can leave the model and borrowing rules untouched.</p></li>
+    </ul>
+  </section>
+
+  <section class="frame" id="three-tiers">
+    <h2>Three-Tier Architecture</h2>
+    <p>A <strong>three-tier architecture</strong> separates presentation, business rules, and data access.</p>
+    <table>
+      <thead><tr><th>Tier</th><th>Responsibility</th><th>In the catalog</th></tr></thead>
+      <tbody>
+        <tr><td>Presentation</td><td>Handles input and output</td><td>The controller receives the borrow request.</td></tr>
+        <tr><td>Application</td><td>Applies business rules</td><td>The service checks whether the copy is available.</td></tr>
+        <tr><td>Data</td><td>Loads and saves records</td><td>The repository saves the loan.</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><p>The service can enforce the same rule for every interface that calls it.</p></li>
+      <li><p>A stable repository interface lets the data tier change how it stores loans.</p></li>
+    </ul>
+  </section>
+
+  <section class="frame" id="mvc-three-tiers">
+    <h2>Desktop MVC, Web MVC, and Three Tiers</h2>
+    <p>Desktop and web MVC can share the same application and data tiers.</p>
+    <ul>
+      <li><p>A desktop controller translates a UI event into a service call.</p></li>
+      <li><p>A web controller translates an HTTP request into the same service call.</p></li>
+    </ul>
+    <img src="../_static/images/cop4027/mvc-three-tiers.svg" width="1430"
+         alt="A JavaFX click or a browser request reaches its controller. Both controllers call LoanService. The service checks availability, updates LoanModel with the book and borrower, and asks LoanRepository to save the loan." />
+  </section>
+
+  <section class="frame" id="spring-scanning">
+    <h2>Spring Beans and Component Scanning</h2>
+    <p>A <strong>bean</strong> is an object managed by Spring’s application context.</p>
+    <pre><code class="language-java">@Configuration
+@ComponentScan("catalog.loans")
+class LoanConfig {
+  @Bean LoanRepository loans() {
+    return new MemoryLoans();
+  }
+}</code></pre>
+    <ul>
+      <li><p>Spring calls the <code class="inline-java">@Bean</code> method and registers the repository it returns.</p></li>
+      <li><p>The scan registers annotated components in <code>catalog.loans</code> and its subpackages.</p></li>
+      <li><p>Spring discovers <code>@Service class LoanService</code> and supplies its repository.</p></li>
+      <li><p><strong>Constructor injection</strong> also works in plain Java.</p>
+        <ul><li><p>In <code>new LoanService(new MemoryLoans())</code>, the caller chooses the repository.</p></li></ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="frame" id="jdbc">
+    <h2>JDBC and Prepared Statements</h2>
+    <p><strong>JDBC</strong> is Java’s API for running SQL through a database connection.</p>
+    <ul>
+      <li><p>A prepared statement binds data values to <code>?</code> placeholders.</p></li>
+    </ul>
+    <pre><code class="language-java">String sql = "UPDATE books SET title = ? WHERE id = ?";
+try (var stmt = conn.prepareStatement(sql)) {
+  stmt.setString(1, title);
+  stmt.setLong(2, id);
+  int rowsChanged = stmt.executeUpdate();
+}</code></pre>
+    <ul>
+      <li><p><code class="inline-java">executeUpdate()</code> reports the number of affected rows.</p></li>
+      <li><p>For a query, call <code class="inline-java">next()</code> on its <code class="inline-java">ResultSet</code> before reading a row.</p></li>
+    </ul>
+  </section>
+
+  <section class="frame" id="jpa">
+    <h2>JPA Entities and Repositories</h2>
+    <p>A JPA <strong>entity</strong> is a Java object whose persistent state maps to a database row.</p>
+    <pre><code class="language-java">@Entity
+class Book {
+  @Id private Long id;
+  private String title;
+  protected Book() {}
+}</code></pre>
+    <ul>
+      <li><p><code class="inline-java">@Id</code> identifies the row represented by the entity.</p></li>
+      <li><p>JPA creates entities through a public or protected no-argument constructor.</p></li>
+      <li><p>The entity class and its persistent fields must be non-final.</p></li>
+      <li><p>In a transaction, JPA tracks changes to managed entities and writes them on flush.</p></li>
+      <li><p>A Spring Data repository inherits operations such as <code>findById</code> and <code>save</code>.</p></li>
+    </ul>
+  </section>
+
+  <section class="frame" id="rest">
+    <h2>REST Resources and HTTP Methods</h2>
+    <p>A REST request identifies a resource by its path and an operation by its HTTP method.</p>
+    <table>
+      <thead><tr><th>Request</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /books</code></td><td>List books in the collection.</td></tr>
+        <tr><td><code>POST /books</code></td><td>Create a book in the collection.</td></tr>
+        <tr><td><code>GET /books?available=true</code></td><td>List only available books.</td></tr>
+        <tr><td><code>GET /books/8</code></td><td>Read book 8.</td></tr>
+        <tr><td><code>PUT /books/8</code></td><td>Replace the book at this resource path.</td></tr>
+        <tr><td><code>PATCH /books/8</code></td><td>Change selected fields of book 8.</td></tr>
+        <tr><td><code>DELETE /books/8</code></td><td>Remove book 8.</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><p>A query parameter can filter a collection by a property such as availability.</p></li>
+      <li><p>An HTTP status such as <code>200 OK</code> or <code>404 Not Found</code> reports the outcome.</p></li>
+    </ul>
+  </section>
+
+</section>
+
+<section>
+  <section class="frame" id="concurrent-tasks">
+    <h2>Concurrent Tasks and Threads</h2>
+    <p><strong>Concurrency</strong> means two or more tasks make progress during overlapping periods.</p>
+    <ul>
+      <li><p>A <strong>task</strong> is a unit of work.</p></li>
+      <li><p>A <strong>thread</strong> is a sequence of execution that can run a task.</p></li>
+      <li><p>One CPU core can switch between threads to give each task a turn.</p></li>
+      <li><p><strong>Parallelism</strong> means tasks execute at the same instant, as on two cores.</p></li>
+    </ul>
+    <table>
+      <thead><tr><th>Two independent tasks taking 12 ms and 18 ms</th><th>Time until both finish</th></tr></thead>
+      <tbody>
+        <tr><td>Start the second task after the first finishes.</td><td>12 + 18 = 30 ms</td></tr>
+        <tr><td>Start both together on separate workers.</td><td>18 ms, the longer duration</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="frame" id="threads">
+    <h2>Creating and Coordinating a Worker Thread</h2>
+    <p>A <code class="inline-java">Runnable</code> defines the work that a thread will execute.</p>
+    <ul>
+      <li><p>A class can implement <code class="inline-java">Runnable</code> by defining <code class="inline-java">run()</code>.</p></li>
+      <li><p>A lambda is a shorter way to define the same task.</p></li>
+    </ul>
+    <pre><code class="language-java">Runnable task = () -&gt; indexBooks();
+Thread worker = new Thread(task);
+worker.start();   // start the task on its own thread
+loadRules();      // the caller can do other work
+worker.join();    // wait for the worker to finish</code></pre>
+    <ul>
+      <li><p>Calling <code>task.run()</code> directly runs the task on the calling thread.</p></li>
+      <li><p><code class="inline-java">interrupt()</code> requests cancellation.</p>
+        <ul><li><p>The worker can check its interrupt flag between tasks and exit cleanly.</p></li></ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="frame" id="shared-state">
+    <h2>Visibility and Atomicity</h2>
+    <p><strong>Shared mutable state</strong> is data that multiple threads can access and change.</p>
+    <ul>
+      <li><p><strong>Visibility</strong> means a thread can observe another thread’s write.</p></li>
+      <li><p><strong>Atomicity</strong> means an operation takes effect as one indivisible step.</p>
+        <ul><li><p>Two threads doing <code>count++</code> can both read 5 and write 6, losing one increment.</p></li></ul>
+      </li>
+    </ul>
+    <table>
+      <thead><tr><th>What the threads need</th><th>How Java provides it</th></tr></thead>
+      <tbody>
+        <tr><td>Make a stop request visible</td><td>Use a <code class="inline-java">volatile</code> flag.</td></tr>
+        <tr><td>Increment and return the new value atomically</td><td>Call <code class="inline-java">incrementAndGet()</code> on an <code class="inline-java">AtomicInteger</code>.</td></tr>
+        <tr><td>Exclusive access across several steps</td><td>Hold the same lock through the whole operation.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="frame" id="protected-loan">
+    <h2>Protecting a Check and an Update</h2>
+    <p>A lock lets one thread at a time enter a <strong>critical section</strong> that protects shared state.</p>
+    <ul>
+      <li><p>When an update depends on a check, hold the same lock across both steps.</p></li>
+      <li><p>A <code class="inline-java">synchronized</code> instance method holds the lock on the object receiving the call.</p></li>
+    </ul>
+    <pre><code class="language-java">class BookCopy {
+  private boolean onShelf = true;
+  synchronized boolean borrow() {
+    if (!onShelf) return false;
+    onShelf = false;  // claim the copy under the lock
+    return true;
+  }
+}</code></pre>
+    <ul>
+      <li class="fragment" data-fragment-index="0"><p><strong>Question:</strong> What does Ben get from <code>borrow()</code> on the same copy Ana just borrowed?</p>
+        <ul class="fragment" data-fragment-index="1"><li><p><strong>Answer:</strong> <code>false</code>, because Ana’s call set <code>onShelf</code> to <code>false</code>.</p></li></ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="frame" id="coordination">
+    <h2>Waiting and Signaling with a Condition</h2>
+    <p>A <strong>condition</strong> lets threads wait for a change in shared state without polling.</p>
+    <ul>
+      <li><p>Create the condition with <code>readyChanged = lock.newCondition()</code>.</p></li>
+      <li><p>Both threads hold the same lock when they test or change the flag.</p></li>
+    </ul>
+    <pre><code class="language-java">// Waiting thread
+while (!ready) {
+  readyChanged.await();
+}
+
+// Signaling thread
+ready = true;
+readyChanged.signalAll();</code></pre>
+    <ul>
+      <li><p><code class="inline-java">await()</code> releases the lock while waiting and reacquires it before returning.</p></li>
+      <li><p>A signal wakes a waiter so it can recheck the flag under the lock.</p></li>
+    </ul>
+  </section>
+
+  <section class="frame" id="futures">
+    <h2>Executors and Futures</h2>
+    <p>An executor schedules tasks, and a future represents a task’s eventual result.</p>
+    <ul>
+      <li><p>Submitting a <code class="inline-java">Callable</code> returns a <code class="inline-java">Future</code> whose <code class="inline-java">get()</code> can wait for the result.</p></li>
+      <li><p>Submit both lookups to the same executor before waiting so their work can overlap.</p></li>
+    </ul>
+    <pre><code class="language-java">var title = CompletableFuture.supplyAsync(this::title, pool);
+var author = CompletableFuture.supplyAsync(this::author, pool);
+var label = title.thenCombine(author, (t, a) -&gt; t + " by " + a);</code></pre>
+    <ul>
+      <li><p><code class="inline-java">thenCombine()</code> uses both results once both tasks have succeeded.</p></li>
+    </ul>
+  </section>
+</section>
+
+<section>
+  <section class="frame" id="client-server">
+    <h2>A TCP Client and Server</h2>
+    <p>A <strong>socket</strong> is one endpoint of a connection between a TCP client and server.</p>
+    <ol>
+      <li><p>The <strong>server</strong> listens on a port for connection requests.</p></li>
+      <li><p>The <strong>client</strong> connects to the server’s host and port.</p>
+        <ul>
+          <li><p>The host identifies the server machine, such as <code>localhost</code> for a local server.</p></li>
+          <li><p>The port identifies the listening service on that machine.</p></li>
+        </ul>
+      </li>
+      <li><p>An <strong>application protocol</strong> defines the format, meaning, and order of messages.</p>
+        <ul><li><p>In the echo protocol, the server replies with the line the client sent.</p></li></ul>
+      </li>
+    </ol>
+    <pre><code class="language-text">Client → Server     hello\n
+Server → Client     hello\n</code></pre>
+  </section>
+
+  <section class="frame" id="transport-choice">
+    <h2>Choosing TCP or UDP</h2>
+    <p><strong>TCP</strong> and <strong>UDP</strong> are transport protocols with different delivery guarantees.</p>
+    <table>
+      <thead><tr><th>Protocol</th><th>Delivery</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>TCP</td><td>Reliable, ordered byte stream</td><td>Download a complete file.</td></tr>
+        <tr><td>UDP</td><td>Datagrams may be lost or reordered.</td><td>Send fresh sensor readings.</td></tr>
+      </tbody>
+    </table>
+    <ul><li><p>A UDP receiver gets one datagram at a time, with its message boundary intact.</p></li></ul>
+  </section>
+
+  <section class="frame" id="tcp">
+    <h2>Framing Messages over TCP</h2>
+    <p><strong>Framing</strong> is the rule a protocol uses to mark message boundaries in a byte stream.</p>
+    <ul>
+      <li><p>One read can return part of a message or several messages.</p></li>
+      <li><p>With a <strong>delimiter</strong>, the receiver reads through an agreed marker such as <code>\n</code>.</p></li>
+      <li><p>With a <strong>length prefix</strong>, the receiver reads the stated number of bytes.</p></li>
+      <li><p>In the echo lab, <code class="inline-java">readLine()</code> uses the newline to recognize a complete message.</p></li>
+      <li class="fragment" data-fragment-index="0"><p><strong>Question:</strong> Why does <code class="inline-java">readLine()</code> wait if a connected client flushes only <code>PING</code>?</p>
+        <ul class="fragment" data-fragment-index="1"><li><p><strong>Answer:</strong> The newline that ends the message has not arrived.</p></li></ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="frame" id="echo-listener">
+    <h2>Echo Lab · Server</h2>
+    <p>A concurrent server accepts connections and gives each client socket to a handler.</p>
+    <ul>
+      <li><p>A virtual thread per client lets the listener accept while other clients wait for I/O.</p></li>
+      <li><p>For one request per connection, use <code>if</code> to read and echo one non-null line.</p></li>
+      <li><p>For a persistent connection, use <code>while</code> to echo lines until the client disconnects.</p></li>
+      <li><p>Leaving <code>try (client)</code> closes that connection and keeps the listener open.</p></li>
+    </ul>
+    <pre><code class="language-java" tabindex="0" role="region" aria-label="Scrollable echo server example">static void listen() throws IOException {
+  try (var server = new ServerSocket(55000);
+    var pool = Executors.newVirtualThreadPerTaskExecutor()) {
+    while (true) {
+      Socket client = server.accept();
+      // A direct handle(client) call serves clients in turn.
+      pool.execute(() -&gt; handle(client));
+    }
+  }
+}
+
+static void handle(Socket client) {
+  try (client) {
+    var in = reader(client);  // buffered text streams
+    var out = writer(client);
+    String line;
+    while ((line = in.readLine()) != null) {
+      out.write(line);
+      out.newLine();
+      out.flush();
+    }
+  } catch (IOException e) {
+    System.err.println(e.getMessage());
+  }
+}</code></pre>
+  </section>
+
+  <section class="frame" id="echo-client">
+    <h2>Echo Lab · Client</h2>
+    <p>An echo client sends a complete line before waiting for the server’s reply.</p>
+    <ul>
+      <li><p>For one request, send the line, flush, read the reply, and close the socket.</p></li>
+      <li><p>For several requests on one connection, repeat the exchange before closing.</p></li>
+    </ul>
+    <pre><code class="language-java" tabindex="0" role="region" aria-label="Scrollable echo client example">static void echo(List&lt;String&gt; messages) throws IOException {
+  try (var socket = new Socket("localhost", 55000)) {
+    var in = reader(socket);
+    var out = writer(socket);
+    for (String message : messages) {
+      out.write(message);
+      out.newLine();
+      out.flush();
+      String reply = in.readLine();
+      if (reply == null) break;
+      System.out.println(reply);
+    }
+  }
+}</code></pre>
+  </section>
+
+  <section class="frame" id="requests">
+    <h2>Authentication and Authorization</h2>
+    <p>A server uses a caller’s identity to decide which actions to allow.</p>
+    <ul>
+      <li><p>TLS lets the client verify the server’s identity through its certificate.</p></li>
+      <li><p>Application <strong>authentication</strong> verifies who the caller is.</p></li>
+      <li><p><strong>Authorization</strong> checks whether that caller may act on the requested resource.</p>
+        <ul>
+          <li><p>The server checks the permission before changing shared data.</p></li>
+          <li class="fragment" data-fragment-index="0"><p><strong>Question:</strong> Can Maya renew Leo’s loan if only its borrower may renew it?</p>
+            <ul class="fragment" data-fragment-index="1"><li><p><strong>Answer:</strong> No, because Leo is the borrower.</p></li></ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="frame" id="renewal-timeout">
+    <h2>Network Timeouts</h2>
+    <p>A <strong>timeout</strong> limits how long a program waits for a network operation.</p>
+    <table>
+      <thead><tr><th>Time limit</th><th>What it covers</th></tr></thead>
+      <tbody>
+        <tr><td>Connect timeout</td><td>Establishing a connection to the server</td></tr>
+        <tr><td>Read timeout</td><td>Waiting for data during one blocking socket read</td></tr>
+        <tr><td>Operation deadline</td><td>Completing the whole exchange, including multiple reads</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><p>A read can time out even after the server has processed the request.</p></li>
+      <li><p>A <strong>retry</strong> sends the request again, so an action could take effect twice.</p>
+        <ul><li><p>A server can recognize a repeated request ID and reuse its earlier result.</p></li></ul>
+      </li>
+    </ul>
+  </section>
+</section>
+
+<section>
+  <section class="frame" id="profiling-evidence">
+    <h2>Profiling and Performance Bottlenecks</h2>
+    <p><strong>Profiling</strong> measures how a running program uses time and memory.</p>
+    <ul>
+      <li><p>A <strong>bottleneck</strong> is the part that limits performance for a particular workload.</p></li>
+      <li><p>Measure a representative workload to establish a <strong>baseline</strong>.</p></li>
+      <li><p>Request <strong>latency</strong> includes time spent waiting for a response.</p></li>
+      <li><p>Thread CPU time counts only the time that thread runs on a processor.</p></li>
+    </ul>
+    <table>
+      <thead><tr><th>Observation</th><th>Where to look next</th></tr></thead>
+      <tbody>
+        <tr><td>The worker is busy on the CPU.</td><td>A CPU profile shows which methods did the work.</td></tr>
+        <tr><td>The worker spends time blocked.</td><td>A thread dump can identify the lock owner.</td></tr>
+        <tr><td>Heap use keeps growing after collection.</td><td>A heap dump shows which objects remain reachable.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="frame" id="profiling">
+    <h2>CPU Profiling and Verification</h2>
+    <p>A <strong>CPU sampler</strong> records call stacks to estimate where a program spends CPU time.</p>
+    <ul>
+      <li><p><strong>Self time</strong> counts time in the method’s own code.</p></li>
+      <li><p><strong>Inclusive time</strong> also counts time in methods it calls.</p></li>
+      <li><p>High inclusive time with low self time points to work in the called methods.</p></li>
+      <li><p>Compare median times after warming up both versions on the same input.</p></li>
+      <li><p>Verify that both versions still produce the expected result.</p></li>
+    </ul>
+  </section>
+</section>
+
+</div></div>
+<script src="../_static/revealjs/dist/reveal.js"></script>
+<script src="../_static/revealjs/plugin/notes/notes.js"></script>
+<script src="../_static/revealjs/plugin/highlight/highlight.js"></script>
+<script>
+  Reveal.initialize({
+    controls: true, progress: true, hash: true, center: false,
+    transition: "slide", slideNumber: "c/t", scrollActivationWidth: 1,
+    mouseWheel: false, width: 1600, height: 900,
+    plugins: [RevealNotes, RevealHighlight]
+  });
+</script>
+</body>
+</html>

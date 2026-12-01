@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="480" viewBox="0 0 1480 480" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways to borrow the same book</title>
+  <desc id="desc">A JavaFX click or a browser request reaches its controller. Both controllers call LoanService. The service checks availability, updates LoanModel with the book and borrower, and asks LoanRepository to save the loan.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L10 6 L1 11" fill="none" stroke="#324e62" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="reply" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L10 6 L1 11" fill="none" stroke="#28658d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: Helvetica, Arial, sans-serif; fill: #233c50; }
+      .tier { font-size: 34px; font-weight: 700; }
+      .row { font-size: 27px; font-weight: 700; }
+      .node { font-size: 30px; font-weight: 700; text-anchor: middle; }
+      .detail { font-size: 24px; text-anchor: middle; }
+      .edge { font-size: 24px; font-weight: 600; text-anchor: middle; }
+      .panel, .card { stroke-width: 2; }
+      .ui { stroke: #8eb4cc; }
+      .app { stroke: #91b69a; }
+      .data { stroke: #d8b673; }
+      .card { fill: #fff; }
+      .call, .return { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .call { stroke: #324e62; marker-end: url(#arrow); }
+      .return { stroke: #28658d; stroke-dasharray: 7 7; marker-end: url(#reply); }
+      .glyph { fill: none; stroke: #324e62; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- Column headers name the tiers. Rows identify the two user interfaces. -->
+  <rect class="panel ui" x="2" y="2" width="741" height="476" rx="17" fill="#f1f7fb"/>
+  <rect class="panel app" x="759" y="2" width="390" height="476" rx="17" fill="#f1f7f2"/>
+  <rect class="panel data" x="1165" y="2" width="313" height="476" rx="17" fill="#fff8eb"/>
+  <path d="M3 18Q3 3 18 3H727Q742 3 742 18V70H3Z" fill="#dcecf7"/>
+  <path d="M760 18Q760 3 775 3H1133Q1148 3 1148 18V70H760Z" fill="#dfede1"/>
+  <path d="M1166 18Q1166 3 1181 3H1462Q1477 3 1477 18V70H1166Z" fill="#fae9c2"/>
+  <g class="glyph" aria-hidden="true">
+    <rect x="26" y="22" width="37" height="24" rx="3"/><path d="M45 46v7m-10 0h20"/>
+    <rect x="785" y="23" width="12" height="12" rx="2"/><rect x="811" y="40" width="12" height="12" rx="2"/><path d="M797 29h10q10 0 10 10"/>
+    <ellipse cx="1205" cy="24" rx="16" ry="5"/><path d="M1189 24v22c0 7 32 7 32 0V24m-32 12c0 7 32 7 32 0"/>
+  </g>
+  <text class="tier" x="80" y="49">Presentation tier</text>
+  <text class="tier" x="837" y="49">Application tier</text>
+  <text class="tier" x="1236" y="49">Data tier</text>
+
+  <text class="row" x="26" y="126">Desktop MVC</text>
+  <rect class="card ui" x="25" y="148" width="213" height="94" rx="12"/>
+  <text class="node" x="131" y="187">JavaFX view</text>
+  <text class="detail" x="131" y="222">Borrow button</text>
+  <path class="call" d="M239 195H446"/>
+  <text class="edge" x="343" y="180">click</text>
+  <rect class="card ui" x="450" y="148" width="266" height="94" rx="12"/>
+  <text class="node" x="583" y="187">Controller</text>
+  <text class="detail" x="583" y="222">Handles the click</text>
+
+  <path d="M25 270H717" fill="none" stroke="#c4d9e6" stroke-width="2"/>
+  <text class="row" x="26" y="309">Spring Web MVC · REST example</text>
+  <rect class="card ui" x="25" y="331" width="213" height="94" rx="12"/>
+  <text class="node" x="131" y="370">Browser UI</text>
+  <text class="detail" x="131" y="405">Displays result</text>
+  <path class="call" d="M239 361H446"/>
+  <text class="edge" x="343" y="347">HTTP POST</text>
+  <path class="return" d="M449 394H242"/>
+  <text class="edge" x="344" y="423">JSON response</text>
+  <rect class="card ui" x="450" y="331" width="266" height="94" rx="12"/>
+  <text class="node" x="583" y="370">Web controller</text>
+  <text class="detail" x="583" y="405">Handles the request</text>
+
+  <!-- The two controllers share one application service and one persistence path. -->
+  <path class="call" d="M717 195H774V244H808"/>
+  <path class="call" d="M717 378H774V281H808"/>
+  <rect class="card app" x="812" y="215" width="305" height="94" rx="12"/>
+  <text class="node" x="964" y="254">LoanService</text>
+  <text class="detail" x="964" y="289">Checks availability</text>
+  <path class="call" d="M964 310V368"/>
+  <text font-size="23" x="979" y="347">updates</text>
+  <rect class="card app" x="812" y="372" width="305" height="84" rx="12"/>
+  <text class="node" x="964" y="407">LoanModel</text>
+  <text class="detail" x="964" y="438">Holds book and borrower</text>
+
+  <path class="call" d="M1118 262H1188"/>
+  <rect class="card data" x="1192" y="215" width="258" height="94" rx="12"/>
+  <text class="node" x="1321" y="254">LoanRepository</text>
+  <text class="detail" x="1321" y="289">Saves the loan</text>
+  <path class="call" d="M1321 310V367"/>
+  <path class="card data" d="M1220 386C1220 368 1422 368 1422 386V437C1422 455 1220 455 1220 437Z"/>
+  <path d="M1220 386C1220 404 1422 404 1422 386" fill="none" class="data" stroke-width="2"/>
+  <text class="node" x="1321" y="433">Database</text>
+</svg>
