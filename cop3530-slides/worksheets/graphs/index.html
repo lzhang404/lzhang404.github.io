@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163c41">
+  <title>Graph practice · COP3530</title>
+  <link rel="stylesheet" href="worksheet.css">
+  <script src="worksheet.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#exercise">Skip to questions</a>
+  <header><div class="wrap mast"><a href="../../index.html">COP3530</a><span>Data Structures &amp; Algorithms</span></div></header>
+  <main class="wrap">
+    <h1>Graph practice</h1>
+    <p class="intro">Start at A. Work through each trace and check your answers one step at a time.</p>
+    <nav aria-label="Choose an algorithm"><a href="#bfs">Breadth-first search</a><a href="#dfs">Depth-first search</a><a href="#dijkstra">Dijkstra</a></nav>
+    <noscript>Enable JavaScript to check your answers in this worksheet.</noscript>
+    <div class="workspace">
+      <aside aria-labelledby="reference-title">
+        <h2 id="reference-title">Graph reference</h2>
+        <figure><img id="graph" alt=""><figcaption id="graph-type"></figcaption></figure>
+        <details><summary>Read the edges as text</summary><p id="edges"></p></details>
+        <h3>Trace rules</h3><ul id="rules"></ul>
+      </aside>
+      <section id="exercise" aria-labelledby="step-title">
+        <div class="step-meta"><span id="section-label"></span><span id="step-count"></span></div>
+        <progress aria-label="Steps completed" id="progress"></progress>
+        <h2 id="step-title" tabindex="-1"></h2>
+        <p id="prompt"></p>
+        <dl id="given"></dl>
+        <form id="practice-form" novalidate>
+          <div id="fields"></div>
+          <div class="actions"><button class="primary" id="check" type="submit">Check answers</button><button type="button" id="next" hidden>Next step</button><button type="button" id="previous" class="secondary">Previous step</button></div>
+          <p role="status" id="result"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
