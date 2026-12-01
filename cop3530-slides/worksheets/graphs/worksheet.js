@@ -9,7 +9,9 @@ const weighted = {
   D: [["E", 4]], E: [["F", 2]], F: []
 };
 const list = values => "[" + values.join(", ") + "]";
-const setLabel = values => "{" + [...values].sort().join(", ") + "}";
+function traversalState(containerLabel, waiting, orderLabel, order) {
+  return [[containerLabel, list(waiting)], [orderLabel, [...order].join(" → ") || "None yet"]];
+}
 const pairs = queue => list(queue.map(([d, v]) => "(" + d + ", " + v + ")"));
 const choice = (label, options, key, hint, success) => ({ label, options, key, hint, success });
 const typed = (label, key, hint, kind = "vertices", success = "Correct.") => ({ label, key, hint, kind, success });
@@ -18,30 +20,30 @@ const stackHint = "Remove the rightmost entry. Keep the remaining entries, then 
 function bfsSteps() {
   const queue = [];
   const discovered = new Set();
-  function queueState() {
-    return [["Queue (front on the left)", list(queue)], ["Discovered so far", setLabel(discovered)]];
+  function queueState(label) {
+    return traversalState(label, queue, "BFS traversal order", discovered);
   }
   function enqueue(vertex) {
     discovered.add(vertex);
     queue.push(vertex);
   }
-  const startState = queueState();
+  const startState = queueState("Queue before (front on left)");
   enqueue("A");
   const steps = [{
-    title: "Enqueue A", prompt: "Start with an empty queue. Mark A discovered and enqueue it.",
-    given: startState,
+    title: "Enqueue A", prompt: "Start with an empty queue. Enqueue A. This discovers A and makes it the first vertex in the BFS traversal order.",
+    given: startState, after: queueState("Queue after"),
     fields: [typed("What does the queue look like after you enqueue A?", queue.join(""),
       "Only the starting vertex joins the queue in this step.", "vertices",
       "Correct. The queue is [A]. A is discovered and is waiting to be processed.")]
   }];
 
   while (queue.length) {
-    const beforeDequeue = queueState();
+    const beforeDequeue = queueState("Queue before (front on left)");
     const current = queue.shift();
     steps.push({
       title: "Dequeue the front vertex",
       prompt: "The queue is nonempty, so begin the next loop iteration. Remove the front vertex. You will check its neighbors next.",
-      given: beforeDequeue,
+      given: beforeDequeue, after: queueState("Queue after"),
       fields: [
         typed("Which vertex do you dequeue?", current, "Read the leftmost vertex in the queue."),
         typed("What is the queue immediately after the dequeue? Enter [] if it is empty.", queue.join(""),
@@ -50,20 +52,20 @@ function bfsSteps() {
       ]
     });
     for (const neighbor of neighbors[current]) {
-      const beforeCheck = queueState();
+      const beforeCheck = queueState("Queue before (front on left)");
       const isNew = !discovered.has(neighbor);
       const enqueueLabel = "Enqueue " + neighbor;
       const skipLabel = "Skip " + neighbor;
       const decision = choice("What should you do with " + neighbor + "?", [enqueueLabel, skipLabel], isNew ? enqueueLabel : skipLabel,
-        isNew ? "Look for " + neighbor + " in the discovered set. What happens the first time you find a vertex?" :
-          neighbor + " is already in the discovered set. It only needs to enter the queue once.",
+        isNew ? "Look for " + neighbor + " in the BFS traversal order. If it has never joined the queue, what should happen now?" :
+          neighbor + " is already in the BFS traversal order. It only needs to enter the queue once.",
         isNew ? "Correct. Mark " + neighbor + " discovered and enqueue it." : "Correct. " + neighbor + " was discovered earlier.");
       if (isNew) enqueue(neighbor);
       const after = list(queue);
       steps.push({
         title: "Check " + neighbor + " while processing " + current,
         prompt: "Check the neighbors of " + current + " in alphabetical order (" + neighbors[current].join(", ") + ").",
-        given: beforeCheck,
+        given: beforeCheck, after: queueState("Queue after"),
         fields: [decision, typed("What does the queue look like after checking " + neighbor + "? Enter [] if it is empty.", queue.join(""),
           isNew ? "Keep the waiting vertices in order. Add the newly discovered vertex at the back." :
             "Skipping an already discovered vertex leaves the queue as it was.", "vertices",
@@ -73,16 +75,12 @@ function bfsSteps() {
   }
   steps.push({
     title: "Check the loop condition", prompt: "You have checked the final neighbor. Look at the queue before starting another iteration.",
-    given: queueState(),
+    given: queueState("Final queue"),
     fields: [
       choice("What happens next?", ["Dequeue another vertex", "End the traversal"], "End the traversal",
         "The loop can begin another iteration only if a vertex is waiting in the queue.", "Correct. The queue is empty and the traversal ends."),
-      typed("In what order were the vertices discovered, starting with A?", [...discovered].join(""),
-        "Record A first, then each vertex the first time it joined the queue."),
-      typed("Which vertex were you processing when you first discovered D?", "B",
-        "B and C both have an edge to D. Which one left the queue first?"),
       choice("Which vertex came off the queue first?", ["G", "D"], "G",
-        "Think about who was already waiting when B discovered D.", "Correct. G joined when processing A, before B discovered D.")
+        "Read the displayed BFS traversal order from left to right. A FIFO queue removes vertices in that same order.", "Correct. G joined when processing A, before B discovered D.")
     ]
   });
   return steps;
@@ -91,10 +89,12 @@ function bfsSteps() {
 function dfsSteps() {
   const visited = new Set();
   const pending = ["A"];
-  const order = [];
+  function stackState(label) {
+    return traversalState(label, pending, "DFS traversal order", visited);
+  }
   const steps = [{
     title: "Read the stack", prompt: "Start with A on the stack. Pop A, mark it visited, then push B, C, and G in that order.",
-    given: [["Stack after popping A", "[B, C, G]"], ["Visited after popping A", "{A}"]],
+
     fields: [
       choice("Which vertex comes off next?", ["B", "C", "G"], "G", "The stack top is on the right. Which vertex was pushed last?", "Correct. G was the last vertex pushed."),
       typed("Stack after visiting that vertex and pushing its unvisited neighbors", "BCE", stackHint, "vertices", "Correct. B and C stay on the stack, and E joins at the top.")
@@ -103,13 +103,11 @@ function dfsSteps() {
   let popCount = 0;
   while (pending.length) {
     popCount++;
-    const before = list(pending);
-    const oldSet = setLabel(visited);
+    const before = stackState("Stack before");
     const vertex = pending.pop();
     const skip = visited.has(vertex);
     const pushed = [];
     if (!skip) {
-      order.push(vertex);
       visited.add(vertex);
       for (const v of neighbors[vertex]) {
         if (visited.has(v)) continue;
@@ -117,25 +115,26 @@ function dfsSteps() {
         pushed.push(v);
       }
     }
+    if (popCount === 1) steps[0].given = stackState("Stack before");
+    if (popCount === 2) steps[0].after = stackState("Stack after");
     if (popCount < 3) continue;
     steps.push({
       title: "Stack pop " + popCount, prompt: "Use the graph and the state shown below. Enter a dash or [] for an empty answer.",
-      given: [["Stack before", before], ["Visited before", oldSet]],
+      given: before, after: stackState("Stack after"),
       fields: [
         typed("Which vertex pops from the top?", vertex, "The top is the rightmost entry in the starting stack."),
         choice("What happens to this vertex?", ["Visit", "Skip"], skip ? "Skip" : "Visit",
-          "Check whether the popped vertex is in the visited set from before this step.", skip ? "Correct. Its first pop already visited it." : "Correct. This is its first visit."),
+          "Check whether the popped vertex already appears in the DFS traversal order.", skip ? "Correct. Its first pop already visited it." : "Correct. This is its first visit."),
         typed("Which neighbors get pushed?", pushed.join(""), skip ? "A skipped pop never pushes a neighbor." :
           "Scan the neighbors alphabetically. Push every unvisited neighbor, even if a copy is waiting on the stack."),
         typed("Stack after this step", pending.join(""), stackHint),
-        typed("Visited so far", [...visited].sort().join(""), "Keep the earlier visits and add the popped vertex if this is its first visit.", "set")
+        typed("Which vertices have been visited after this pop? List them in any order.", [...visited].sort().join(""), "Keep the earlier visits and add the popped vertex if this is its first visit.", "set")
       ]
     });
   }
-  steps.push({ title: "Check your trace", prompt: "Think back through the traversal from A.", given: [], fields: [
-    typed("Visit order from A", order.join(""), "Record a vertex only on its first pop. Leave out the skipped pop."),
-    choice("Just before you pop D, B is waiting on the stack. Has B been visited?", ["Yes", "No"], "No", "A push puts B on the stack. Which operation actually marks a vertex visited?", "Correct. B is still waiting for its first pop."),
-    choice("What happens on the second pop of B?", ["Visit B", "Skip B"], "Skip B", "Check what the first pop of B did to the visited set.", "Correct. The second pop finds B in the visited set.")
+  steps.push({ title: "Check your trace", prompt: "Use the completed DFS traversal order below.", given: stackState("Final stack"), fields: [
+    choice("Does pushing B onto the stack immediately add it to the DFS traversal order?", ["Yes", "No"], "No", "A push puts B on the stack. Which operation actually marks a vertex visited?", "Correct. B is still waiting for its first pop."),
+    choice("What happens on the second pop of B?", ["Visit B", "Skip B"], "Skip B", "Check whether B already appears in the DFS traversal order.", "Correct. B appears once because its second pop is skipped.")
   ] });
   return steps;
 }
@@ -193,8 +192,18 @@ function dijkstraSteps() {
 }
 
 const sections = {
-  bfs: { name: "Breadth-first search", revision: 2, rules: ["Discover a vertex when you first enqueue it at the back.", "While the queue is nonempty, dequeue the front vertex and process it by checking its neighbors.", "Check neighbors in A–Z order. Enqueue each undiscovered neighbor once."], steps: bfsSteps() },
-  dfs: { name: "Depth-first search", rules: ["Pop from the top on the right. Skip a vertex already visited.", "Mark visited on the first pop. Push unvisited neighbors in A–Z order."], steps: dfsSteps() },
+  bfs: {
+    name: "Breadth-first search", revision: 3,
+    rules: [
+      "Mark the starting vertex as discovered and enqueue it. It comes first in the BFS traversal order.",
+      "While the queue is nonempty, dequeue the front vertex and check its neighbors.",
+      "For each undiscovered neighbor, mark it discovered, enqueue it at the back, and append it to the traversal order. Skip neighbors already discovered.",
+      "Vertices leave the queue in discovery order. BFS reaches one layer at a time, measured by the number of edges in a shortest path from the start.",
+      "Stop when the queue is empty. Every vertex reachable from the start has now been discovered."
+    ],
+    steps: bfsSteps()
+  },
+  dfs: { name: "Depth-first search", revision: 2, rules: ["This stack implementation adds a vertex to the DFS traversal order on its first pop.", "Pop from the right. Skip a vertex already in the traversal order. Otherwise, visit it and push its unvisited neighbors in A–Z order."], steps: dfsSteps() },
   dijkstra: { name: "Dijkstra", rules: ["Pop the smallest distance first. Break ties in A–Z order.", "Add the edge weight to the popped distance. Update only when the candidate improves the old best."], steps: dijkstraSteps() }
 };
 
@@ -258,8 +267,16 @@ function checkField(i) {
   for (const control of el("group-" + i).querySelectorAll("input")) control.setAttribute("aria-invalid", String(!ok));
   return ok;
 }
+function displayState(entries) {
+  el("given").replaceChildren(...entries.map(([label, value]) => {
+    const pair = element("div");
+    pair.append(element("dt", label), element("dd", value));
+    return pair;
+  }));
+}
 function updateActions() {
   const ready = currentCorrect() && pageState().checked[index];
+  displayState(ready && page.after ? page.after : page.given);
   el("check").hidden = ready;
   el("next").hidden = !ready;
   el("next").textContent = index === sections[sectionId].steps.length - 1 ? "Finish section" : "Next step";
@@ -338,6 +355,7 @@ function showStep(focus = false) {
   el("given").replaceChildren();
   el("fields").replaceChildren();
   if (done) {
+    if (sectionId === "bfs" || sectionId === "dfs") displayState(section.steps[total - 1].given);
     el("step-title").textContent = "Trace complete";
     el("prompt").textContent = "You completed the " + section.name + " trace. Review your steps or choose another algorithm above.";
     el("check").hidden = true;
@@ -348,11 +366,6 @@ function showStep(focus = false) {
     responses = state.answers[index] ||= [];
     el("step-title").textContent = page.title;
     el("prompt").textContent = page.prompt;
-    for (const [label, value] of page.given) {
-      const pair = element("div");
-      pair.append(element("dt", label), element("dd", value));
-      el("given").append(pair);
-    }
     page.fields.forEach((f,i) => el("fields").append(renderField(f, i)));
     if (state.checked[index]) page.fields.forEach((_,i) => checkField(i));
     updateActions();
@@ -366,6 +379,14 @@ function loadSection(focus = false) {
   const section = sections[sectionId];
   const saved = memory[sectionId];
   const revision = section.revision || 1;
+  // Only the final review fields changed between these versions.
+  if (saved && Array.isArray(saved.answers) &&
+      ((sectionId === "bfs" && saved.revision === 2) || (sectionId === "dfs" && (saved.revision || 1) === 1))) {
+    const last = section.steps.length - 1;
+    const old = saved.answers[last];
+    if (Array.isArray(old)) saved.answers[last] = sectionId === "bfs" ? [old[0], old[3]] : old.slice(1);
+    saved.revision = revision;
+  }
   if (!saved || (saved.revision || 1) !== revision || !Number.isInteger(saved.index) || saved.index < 0 || saved.index > section.steps.length ||
       !Array.isArray(saved.answers) || !Array.isArray(saved.checked)) {
     memory[sectionId] = { revision, index: 0, answers: [], checked: [] };
@@ -376,7 +397,8 @@ function loadSection(focus = false) {
   const graphType = directed ? "Directed graph with edge weights" : "Undirected graph";
   el("graph").src = "../../../_static/images/cop3530/graph/" + (directed ? "dijkstra" : "bfs") + "_practice.png";
   el("graph").alt = graphType + ". " + edgeText;
-  el("graph-type").textContent = graphType;
+  el("graph-type").textContent = sectionId === "bfs" ? "Undirected graph. For this exercise, check neighbors in A–Z order. A different neighbor order can change the order within a layer." : graphType;
+  el("rules-title").textContent = sectionId === "bfs" ? "General BFS rules" : "Trace rules";
   el("edges").textContent = edgeText;
   el("rules").replaceChildren(...section.rules.map(rule => element("li", rule)));
   for (const link of document.querySelectorAll("nav a")) {
