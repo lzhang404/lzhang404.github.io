@@ -6,25 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
 
   <title>Final Exam Review</title>
-
   <link rel="stylesheet" type="text/css" href="../_static/revealjs/dist/reveal.css?v=40f0a724" />
-  <link rel="stylesheet" href="../_static/custom.css?v=20260918d" type="text/css" />
+  <link rel="stylesheet" href="../_static/custom.css?v=20261203-columns" type="text/css" />
   <link rel="stylesheet" type="text/css" href="../_static/idea.css?v=e717f371" />
   <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
-  <link rel="stylesheet" type="text/css" href="../_static/graphviz.css" />
   <script src="../_static/design-tabs.js?v=20260918"></script>
-
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <style>
-    table { border-collapse: collapse; width: 100%; font-size: 0.80em; margin: 0.4em 0; }
-    table th, table td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; }
-    table th { background: #e8eaf6; font-weight: 600; }
-    table tr:nth-child(even) td { background: #f5f5f5; }
-    .two-col { display:flex; gap:0.6em; align-items:flex-start; margin-top:0.4em; }
-    .text-col { flex:1; min-width:0; }
-    .code-col { flex:0 0 50%; min-width:0; }
-  </style>
 </head>
 
 <body>
@@ -32,770 +20,1014 @@
     <div class="slides" role="main">
 
       <section>
-        <section data-background-color="white"
-                 data-background-image="../_static/logo.png"
-                 data-background-size="50%"
-                 data-background-position="top center"
-                 data-background-repeat="no-repeat">
+        <section data-background-color="white" data-background-image="../_static/logo.png" data-background-size="50%"
+          data-background-position="top center" data-background-repeat="no-repeat" class="title-slide">
           <h1>Final Exam Review</h1>
-          <div class="subtitle docutils container">
-            <p>Liting Zhang</p>
-            <p>University of West Florida</p>
+        </section>
+      </section>
+
+      <section>
+        <section class="title-slide slide level1">
+          <h1>Review Map</h1>
+        </section>
+
+        <section id="exam-details" class="frame">
+          <h2>Final exam details</h2>
+          <p>The final exam is <strong>Thursday, December 10, 2026</strong>.</p>
+          <ul>
+            <li><strong>2:00–4:30 p.m.</strong> Central time</li>
+            <li>150 minutes</li>
+            <li>Closed book and closed notes</li>
+            <li>34 questions</li>
+            <li>100 points</li>
+          </ul>
+        </section>
+
+        <section id="exam-format" class="frame">
+          <h2>How the 100 points are distributed</h2>
+          <p>The two C++ writing questions are worth 21 points combined.</p>
+          <table>
+            <thead><tr><th scope="col">Question group</th><th scope="col">Questions</th><th scope="col">Points</th></tr></thead>
+            <tbody>
+              <tr><td>True/false</td><td>8</td><td>16</td></tr>
+              <tr><td>Multiple choice</td><td>16</td><td>32</td></tr>
+              <tr><td>Select all that apply</td><td>3</td><td>9</td></tr>
+              <tr><td>Fill in the blanks</td><td>4</td><td>14</td></tr>
+              <tr><td>C++ writing</td><td>2</td><td>21</td></tr>
+              <tr><td>Dijkstra trace</td><td>1</td><td>8</td></tr>
+              <tr><td><strong>Total</strong></td><td><strong>34</strong></td><td><strong>100</strong></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="review-map" class="frame">
+          <h2>What to practice</h2>
+          <p>Select a skill to open its review section.</p>
+          <div class="text-columns">
+            <div>
+              <ul>
+                <li><a href="#/topic-adts">Identify an ADT by its operations.</a></li>
+                <li><a href="#/topic-modules">Read a class interface from its driver.</a></li>
+                <li><a href="#/topic-memory">Manage an owned array.</a></li>
+                <li><a href="#/topic-analysis">Count operations and compare growth rates.</a></li>
+                <li><a href="#/topic-binary-search">Trace a binary search.</a></li>
+                <li><a href="#/topic-recursion">Sum work across recursion levels.</a></li>
+                <li><a href="#/topic-templates">Write a generic swap.</a></li>
+                <li><a href="#/topic-queues">Follow queue links.</a></li>
+              </ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="#/topic-sorting">Trace partitioning and merging.</a></li>
+                <li><a href="#/topic-hashing">Track hash probes.</a></li>
+                <li><a href="#/topic-bst">Trace BST searches and updates.</a></li>
+                <li><a href="#/topic-heaps">Trace bottom-up heapify.</a></li>
+                <li><a href="#/topic-graphs">Review graphs and their algorithms.</a></li>
+              </ul>
+            </div>
           </div>
         </section>
-
-        <section class="frame">
-          <h2>Topics covered</h2>
-          <ul>
-            <li><p><strong>Modular development</strong>: drivers, modules, header guards, build pipeline, testing</p></li>
-            <li><p><strong>Memory management</strong>: stack vs heap, pointers, dynamic allocation, Rule of Three</p></li>
-            <li><p><strong>Algorithm analysis</strong>: Big-O/Omega/Theta, cases, loop counting, recursion tree</p></li>
-            <li><p><strong>Templates</strong>: function and class templates, header-only convention</p></li>
-            <li><p><strong>List ADT</strong>: singly/doubly linked list, operations, complexities</p></li>
-            <li><p><strong>Stack, queue, deque</strong>: LIFO/FIFO, linked-list and array implementations</p></li>
-            <li><p><strong>Sorting</strong>: insertion sort, quicksort, merge sort, radix sort</p></li>
-            <li><p><strong>Hashing</strong>: hash maps, chaining, open addressing</p></li>
-            <li><p><strong>BST</strong>: search, insert, delete, traversals, height, efficiency</p></li>
-            <li><p><strong>Heaps</strong>: insert, remove, array representation, heapify, heapsort</p></li>
-            <li><p><strong>Brute force and backtracking</strong>: permutations, subsets, pruning</p></li>
-            <li><p><strong>Graphs</strong>: types, representations, BFS, DFS, Dijkstra's</p></li>
-          </ul>
-        </section>
       </section>
 
-      <!-- Modular Development -->
       <section>
-        <section class="title-slide slide level1"><h1>Modular Development</h1></section>
-
-        <section class="frame">
-          <h2>Drivers vs modules</h2>
-          <ul>
-            <li><p><strong>Driver</strong>: has <code>main</code>; produces an executable; one per program or per test</p></li>
-            <li><p><strong>Module</strong>: reusable code with no <code>main</code>; consists of a header (<code>.hpp</code>) and implementation (<code>.cpp</code>)</p></li>
-            <li><p>Header: declares the interface (class declarations, function prototypes)</p></li>
-            <li><p>Source: defines the implementation and <code>#include</code>s its own header</p></li>
-            <li><p>Templates are <strong>header-only</strong>: declaration and definition both in <code>.hpp</code>; no separate <code>.cpp</code></p></li>
-            <li><p>When reading a test file, identify the exact header filename to <code>#include</code>, the exact class name (case-sensitive), and every method called on objects of that class</p></li>
-          </ul>
+        <section id="topic-adts" class="title-slide slide level1">
+          <h1>Abstract Data Types</h1>
         </section>
 
-        <section class="frame">
-          <h2>Header guards</h2>
-          <ul>
-            <li><p>Prevent a header from being included more than once in the same translation unit</p></li>
-            <li><p>Without them, multiple <code>#include</code>s cause redefinition errors</p></li>
-            <li><p>Three-keyword pattern: <code>#ifndef</code>, <code>#define</code>, and <code>#endif</code></p></li>
-          </ul>
-          <pre data-xleftmargin="3pt" data-numbersep="0.5em" data-frame="leftline"
-               data-fontsize="\small" data-tabsize="2"><code class="language-cpp">#ifndef MY_HPP    // if the macro is not yet defined ...
-#define MY_HPP    // define it now
-
-// class declarations, templates, function prototypes
-
-#endif            // end of guard</code></pre>
-          <ul>
-            <li><p>Know which keyword goes where: <code>#ifndef</code> first (the "if not defined" check), <code>#define</code> second, <code>#endif</code> last</p></li>
-          </ul>
-        </section>
-
-        <section class="frame">
-          <h2>C++ build pipeline and testing</h2>
-          <ul>
-            <li><p><strong>Preprocessing</strong>: expands macros and <code>#include</code> directives; produces one translation unit</p></li>
-            <li><p><strong>Compiling</strong>: translates to an object file (<code>.o</code>); flag: <code>-c</code></p></li>
-            <li><p><strong>Linking</strong>: combines object files, resolves references, produces the executable</p></li>
-            
-            <li><p><strong>assert</strong>: halts with an error message if the condition is false</p></li>
-            <li><p><strong>Framework style (Catch2-like)</strong>: uses <code>REQUIRE</code> / <code>CHECK</code>; test run continues after a failure</p></li>
-          </ul>
-        </section>
-      </section>
-
-      <!-- Memory Management -->
-      <section>
-        <section class="title-slide slide level1"><h1>Memory Management</h1></section>
-
-        <section class="frame">
-          <h2>Memory regions</h2>
-          <ul>
-            <li><p><strong>Code (text)</strong>: compiled instructions; read-only at runtime</p></li>
-            <li><p><strong>Global / static</strong>: global and <code>static</code> variables; allocated at program start</p></li>
-            <li><p><strong>Stack</strong>: local variables and function frames; managed automatically; limited size</p></li>
-            <li><p><strong>Heap</strong>: objects allocated with <code>new</code>; managed manually; large but can fragment</p></li>
-            <li><p>Stack grows toward the heap; when they meet you get a stack overflow (e.g., infinite recursion with no base case)</p></li>
-          </ul>
-        </section>
-
-        <section class="frame">
-          <h2>Dynamic allocation: new and delete</h2>
-          <pre data-xleftmargin="3pt" data-numbersep="0.5em" data-frame="leftline"
-               data-fontsize="\small" data-tabsize="2"><code class="language-cpp">// single object
-MyClass* p = new MyClass();
-delete p;            // correct
-
-// array
-int* a = new int[10];
-delete[] a;          // correct: brackets required
-
-// WRONG: delete a;  // undefined behavior: missing []</code></pre>
-          <ul>
-            <li><p>Always match form to form: <code>new[]</code> must be released with <code>delete[]</code>; omitting the brackets compiles silently but is undefined behavior</p></li>
-          </ul>
-        </section>
-
-        <section class="frame">
-          <h2>Rule of Three</h2>
-          <ul>
-            <li><p>Any class that owns a raw pointer member needs all three of:</p>
-              <ul>
-                <li><p><strong>Destructor</strong>: release the resource when the object is destroyed</p></li>
-                <li><p><strong>Copy constructor</strong>: deep-copy when initializing from another object</p></li>
-                <li><p><strong>Copy assignment operator</strong>: deep-copy on <code>=</code></p></li>
-              </ul>
-            </li>
-            <li><p>Without these, compiler-generated defaults do <strong>shallow copies</strong>: two objects share the same pointer, causing double-free or use-after-free</p></li>
-            <li><p><strong>Rule of Five</strong> adds: move constructor and move assignment operator (C++11)</p></li>
-            <li><p>If a class has a raw pointer member but only a constructor, the missing pieces are: destructor, copy constructor, and copy assignment operator</p></li>
-          </ul>
-        </section>
-      </section>
-
-      <!-- Algorithm Analysis -->
-      <section>
-        <section class="title-slide slide level1"><h1>Algorithm Analysis</h1></section>
-
-        <section class="frame">
-          <h2>T(N): counting basic steps</h2>
-          <ul>
-            <li><p>T(N) counts the number of basic operations as a function of input size N</p></li>
-            <li><p>A <code>for (int i = 0; i &lt; N; i++)</code> loop: init runs once, condition runs <strong>N+1</strong> times, update runs N times, body runs N times</p></li>
-          </ul>
-          <pre data-xleftmargin="3pt" data-numbersep="0.5em" data-frame="leftline"
-               data-fontsize="\small" data-tabsize="2"><code class="language-cpp">int positives = 0;             // 1 step
-for (int i = 0; i &lt; n; i++)   // condition: n+1, update: n
-    if (array[i] &gt; 0)          // n comparisons
-        positives += 1;        // 0 to n increments (depends on data)</code></pre>
-          <ul>
-            <li><p>Whether the <code>if</code>-body runs on every iteration determines best vs worst case; rewrite to a while loop if it helps you count more clearly</p></li>
-          </ul>
-        </section>
-
-        <section class="frame">
-          <h2>Big-O, Big-Omega, Big-Theta</h2>
-          <ul>
-            <li><p><strong>O(f(n))</strong>: upper bound; runs at most this fast</p></li>
-            <li><p><strong>Omega(f(n))</strong>: lower bound; takes at least this long</p></li>
-            <li><p><strong>Theta(f(n))</strong>: tight bound; both upper and lower match; the most precise characterization</p></li>
-            <li><p>Rules: drop constants, drop lower-order terms, keep the dominant term</p></li>
-            <li><p>For T(n) = 3.5n + n² + 1, the dominant term is n²: Theta(n²) is the tightest bound; O(n²) is a valid upper bound; O(n) alone is <strong>not</strong> a valid bound because n² grows faster than n</p></li>
-          </ul>
-        </section>
-
-        <section class="frame">
-          <h2>Common growth classes and worst-case comparisons</h2>
+        <section id="adt" class="frame">
+          <h2>An ADT describes behavior</h2>
+          <p>An abstract data type (ADT) defines what its operations do.</p>
           <table>
-            <thead>
-              <tr><th>Class</th><th>Name</th><th>Example</th></tr>
-            </thead>
+            <thead><tr><th scope="col">ADT</th><th scope="col">Behavior</th><th scope="col">Example implementation</th></tr></thead>
             <tbody>
-              <tr><td>O(1)</td><td>Constant</td><td>Array index, hash lookup (avg)</td></tr>
-              <tr><td>O(log n)</td><td>Logarithmic</td><td>Binary search, balanced BST, heap insert</td></tr>
-              <tr><td>O(n)</td><td>Linear</td><td>Linear search, BFS/DFS</td></tr>
-              <tr><td>O(n log n)</td><td>Linearithmic</td><td>Merge sort, heapsort, quicksort (avg)</td></tr>
-              <tr><td>O(n²)</td><td>Quadratic</td><td>Insertion, selection, bubble sort</td></tr>
-              <tr><td>O(2ⁿ)</td><td>Exponential</td><td>Subsets brute force</td></tr>
-              <tr><td>O(n!)</td><td>Factorial</td><td>Permutations brute force</td></tr>
+              <tr><td>List</td><td>Access an item by position.</td><td>Dynamic array or linked list</td></tr>
+              <tr><td>Stack</td><td>Remove the newest item (LIFO).</td><td>Array with the top at the back</td></tr>
+              <tr><td>Queue</td><td>Remove the oldest item (FIFO).</td><td>Linked list with head and tail pointers</td></tr>
+              <tr><td>Deque</td><td>Insert or remove at either end.</td><td>Circular array or doubly linked list</td></tr>
+              <tr><td style="white-space: nowrap">Priority queue</td><td>Remove the highest-priority item.</td><td>Binary heap</td></tr>
+              <tr><td>Set</td><td>Store each distinct item once.</td><td>Hash table</td></tr>
+              <tr><td style="white-space: nowrap">Map/<br>dictionary</td><td>Look up a value by key.</td><td>Hash table</td></tr>
+              <tr><td>Graph</td><td>List the neighbors of a vertex.</td><td>Adjacency list or adjacency matrix</td></tr>
             </tbody>
           </table>
           <ul>
-            <li><p>The <strong>best case</strong> is the least useful scenario when comparing two algorithms; it only describes the most favorable input and does not reflect general behavior</p></li>
+            <li>The implementation determines how the items are stored.</li>
           </ul>
         </section>
 
-        <section class="frame">
-          <h2>Recursion tree analysis</h2>
-          <ul>
-            <li><p>The recursion tree visualizes how work is distributed across recursive calls</p></li>
-            <li><p>Total cost = (work per level) × (number of levels)</p></li>
-            <li><p>Key: identify the depth and the total work done across all nodes at each level</p></li>
-            <li><p>A tree with <strong>log₂(N) levels</strong> and <strong>N total work per level</strong> costs Theta(N log N); this is the recursion tree for <strong>merge sort</strong></p></li>
-          </ul>
+        <section id="adt-operations" class="frame">
+          <h2>Recognize an ADT from its operations</h2>
+          <p>An ADT can have several implementations with the same behavior.</p>
+          <div>
+            <ul>
+              <li><strong>Q1.</strong> Which ADT lets a roster look up a student’s name by ID?</li>
+              <li class="fragment" data-fragment-index="0"><strong>A1. Map/dictionary.</strong>
+                <ul>
+                  <li>A hash table maps each student ID to a bucket.</li>
+                  <li>A search tree can also store the ID–name pairs.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="sd-mt-2">
+            <ul>
+              <li class="fragment" data-fragment-index="1"><strong>Q2.</strong> Which ADT can you build using only <code>push_back</code>, <code>back</code>, and <code>pop_back</code>?</li>
+              <li class="fragment" data-fragment-index="2"><strong>A2. Stack.</strong>
+                <ul>
+                  <li>Adding and removing at the back makes the newest item come off first.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
         </section>
       </section>
 
-      <!-- Templates -->
       <section>
-        <section class="title-slide slide level1"><h1>Templates</h1></section>
-
-        <section class="frame">
-          <h2>Function templates</h2>
-          <ul>
-            <li><p>Purpose: <strong>code reuse for different data types</strong> without duplicating the algorithm</p></li>
-            <li><p>The compiler instantiates a concrete version for each type used at a call site</p></li>
-            <li><p>Templates exist for <strong>code reuse across different data types</strong>, not to reduce the number of unit tests or to avoid compiler errors in general</p></li>
-          </ul>
-          <pre data-xleftmargin="3pt" data-numbersep="0.5em" data-frame="leftline"
-               data-fontsize="\small" data-tabsize="2"><code class="language-cpp">template &lt;typename T&gt;
-T tripleMin(T a, T b, T c) {
-    T m = a;
-    if (b &lt; m) m = b;
-    if (c &lt; m) m = c;
-    return m;
-}
-
-tripleMin(3, 1, 2);        // T = int
-tripleMin(3.0, 1.5, 2.7);  // T = double</code></pre>
+        <section id="topic-modules" class="title-slide slide level1">
+          <h1>C++ Modules</h1>
         </section>
 
-        <section class="frame">
-          <h2>Class templates and header-only rule</h2>
-          <pre data-xleftmargin="3pt" data-numbersep="0.5em" data-frame="leftline"
-               data-fontsize="\small" data-tabsize="2"><code class="language-cpp">template &lt;typename T&gt;
-class TripleItem {
-private:
-    T first, second, third;
+        <section id="driver" class="frame">
+          <h2>Read a driver as a contract</h2>
+          <p>A driver shows which public operations a class must support.</p>
+          <pre data-fontsize="small"><code class="language-cpp">#include "meter.hpp"
+int main() {
+  Meter gauge;
+  if (gauge.ready()) return 0;
+  return 1;
+}</code></pre>
+          <ul>
+            <li><strong>Question:</strong> What must <code>meter.hpp</code> provide?</li>
+            <li class="fragment"><strong>Answer:</strong> A <strong>class definition for <code>Meter</code></strong> that supports these calls.
+              <ul>
+                <li><code>Meter gauge</code> constructs an object with no arguments.</li>
+                <li><code>gauge.ready()</code> calls a public member function.</li>
+                <li>The return value of <code>ready()</code> must work as an <code>if</code> condition.</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <section id="header-guard" class="frame">
+          <h2>Guard a class header</h2>
+          <p>A header guard prevents duplicate class definitions in one source file.</p>
+          <pre data-fontsize="small"><code class="language-cpp">#________ METER_HPP
+#define METER_HPP
+
+class Meter {
 public:
-    TripleItem(T a, T b, T c) : first(a), second(b), third(c) {}
-    T getMin() const { /* ... */ }
+  bool ready();
 };
 
-TripleItem&lt;int&gt;    ti(3, 1, 2);
-TripleItem&lt;string&gt; ts("a", "b", "c");</code></pre>
+#endif</code></pre>
           <ul>
-            <li><p>Templates are <strong>header-only</strong></p></li>
-          </ul>
-        </section>
-      </section>
-
-      <!-- List ADT -->
-      <section>
-        <section class="title-slide slide level1"><h1>List ADT and Linked Lists</h1></section>
-
-        <section class="frame">
-          <h2>ADT vs implementation</h2>
-          <ul>
-            <li><p>An <strong>ADT</strong> defines what operations exist and what they mean, without specifying storage</p></li>
-            <li><p>A <strong>linked list</strong> is one concrete implementation of the List ADT using nodes and pointers</p></li>
-            <li><p>Common operations: Append, Prepend, InsertAfter, RemoveAfter, Remove(value), Contains</p></li>
-            <li><p>A hash table is a <strong>data structure</strong>, not an ADT: it specifies concrete storage details (array, hash function, collision resolution) and is not abstract</p></li>
-          </ul>
-        </section>
-
-        <section class="frame">
-          <h2>Singly-linked list: complexities</h2>
-          <table>
-            <thead>
-              <tr><th>Operation</th><th>Complexity</th><th>Note</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Prepend</td><td>O(1)</td><td>Update head pointer</td></tr>
-              <tr><td>Append</td><td>O(1) with tail</td><td>O(n) without tail pointer</td></tr>
-              <tr><td>InsertAfter (given node)</td><td>O(1)</td><td>Already have the position</td></tr>
-              <tr><td>RemoveAfter (given node)</td><td>O(1)</td><td>Already have the position</td></tr>
-              <tr><td>Search / Contains</td><td>O(n)</td><td>Must scan from head</td></tr>
-              <tr><td>Remove(value)</td><td>O(n)</td><td>Must find the node first</td></tr>
-            </tbody>
-          </table>
-          <ul>
-            <li><p>A <code>tail</code> pointer enables O(1) append and is also the key addition that makes O(1) enqueue possible when implementing a queue on a linked list</p></li>
-          </ul>
-        </section>
-      </section>
-
-      <!-- Stack, Queue, Deque -->
-      <section>
-        <section class="title-slide slide level1"><h1>Stack, Queue, and Deque</h1></section>
-
-        <section class="frame">
-          <h2>Stack ADT: LIFO</h2>
-          <ul>
-            <li><p>Insertion and removal both happen at the <strong>same end</strong> (the top)</p></li>
-            <li><p><strong>LIFO</strong>: Last-In, First-Out</p></li>
-            <li><p>Core operations: <code>push(x)</code>, <code>pop()</code>, <code>peek()</code>, <code>isEmpty()</code></p></li>
-            <li><p>Applications: function call stack, undo/redo, iterative DFS, expression evaluation</p></li>
-            <li><p>A class that provides <code>push_back</code>, <code>pop_back</code>, and <code>back</code> can implement a Stack, because all three operations act on the same end</p></li>
-          </ul>
-        </section>
-
-        <section class="frame">
-          <h2>Queue ADT: FIFO</h2>
-          <ul>
-            <li><p>Insert at the <strong>rear</strong>; remove from the <strong>front</strong>: add and remove at <strong>different ends</strong></p></li>
-            <li><p><strong>FIFO</strong>: First-In, First-Out</p></li>
-            <li><p>Core operations: <code>enqueue(x)</code>, <code>dequeue()</code>, <code>peek()</code>, <code>isEmpty()</code></p></li>
-            <li><p>Applications: BFS traversal, CPU scheduling, print queues</p></li>
-            <li><p>To convert a singly-linked Stack (head pointer only) into a Queue efficiently, add a <code>Node* tail</code> pointer; without it, enqueue must traverse the entire list to reach the end</p></li>
-          </ul>
-        </section>
-
-        <section class="frame">
-          <h2>Array-based vs linked-list implementation</h2>
-          <table>
-            <thead>
-              <tr><th>Aspect</th><th>Array-based</th><th>Linked-list</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>push / enqueue</td><td>O(1) amortized</td><td>O(1)</td></tr>
-              <tr><td>pop / dequeue</td><td>O(1)</td><td>O(1)</td></tr>
-              <tr><td>Memory</td><td>May have unused slots</td><td>Extra pointer per node</td></tr>
-              <tr><td>Cache locality</td><td>Excellent</td><td>Weaker</td></tr>
-              <tr><td>Resize cost</td><td>O(n) occasionally</td><td>None</td></tr>
-            </tbody>
-          </table>
-          <ul>
-            <li><p><strong>Deque</strong>: allows push/pop at both ends; generalizes stack and queue</p></li>
-          </ul>
-        </section>
-      </section>
-
-      <!-- Sorting -->
-      <section>
-        <section class="title-slide slide level1"><h1>Sorting</h1></section>
-
-        <section class="frame">
-          <h2>Sorting complexity overview</h2>
-          <table>
-            <thead>
-              <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable?</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Insertion sort</td><td>O(n)</td><td>Theta(n²)</td><td>Theta(n²)</td><td>O(1)</td><td>Yes</td></tr>
-              <tr><td>Selection sort</td><td>Theta(n²)</td><td>Theta(n²)</td><td>Theta(n²)</td><td>O(1)</td><td>No</td></tr>
-              <tr><td>Merge sort</td><td>Theta(n log n)</td><td>Theta(n log n)</td><td>Theta(n log n)</td><td>O(n)</td><td>Yes</td></tr>
-              <tr><td>Quicksort</td><td>Theta(n log n)</td><td>Theta(n log n)</td><td>Theta(n²)</td><td>O(log n)</td><td>No</td></tr>
-              <tr><td>Heap sort</td><td>Theta(n log n)</td><td>Theta(n log n)</td><td>Theta(n log n)</td><td>O(1)</td><td>No</td></tr>
-              <tr><td>Radix sort</td><td>Theta(nk)</td><td>Theta(nk)</td><td>Theta(nk)</td><td>O(n+k)</td><td>Yes</td></tr>
-            </tbody>
-          </table>
-        </section>
-
-        <section class="frame">
-          <h2>Quicksort: Hoare's partition scheme</h2>
-          <ul>
-            <li><p>Pick the <strong>middle element</strong> as the pivot value</p></li>
-            <li><p>Set cursors <code>i = low</code> and <code>j = high</code> (both ends of the range)</p></li>
-            <li><p>Move <code>i</code> right while <code>arr[i] &lt; pivot</code>; move <code>j</code> left while <code>arr[j] &gt; pivot</code></p></li>
-            <li><p>If <code>i &lt;= j</code>: swap <code>arr[i]</code> and <code>arr[j]</code>, then advance both cursors</p></li>
-            <li><p>Repeat until <code>i &gt; j</code>; return <code>j</code> as the partition boundary</p></li>
-          </ul>
-        </section>
-
-        <section class="frame">
-          <h2>Merge sort and linked lists</h2>
-          <ul>
-            <li><p>Merge sort: divide in half, sort each half recursively, merge. Always Theta(n log n)</p></li>
-            <li><p>Merge sort is the <strong>preferred sort for linked lists</strong>: splitting and merging work naturally on links; no random access is needed</p></li>
-            <li><p>For arrays, quicksort or a hybrid typically wins due to better cache behavior</p></li>
-          </ul>
-          <table>
-            <thead>
-              <tr><th>Case</th><th>Array</th><th>Linked list</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Small input</td><td>Insertion sort</td><td>Insertion sort</td></tr>
-              <tr><td>Large input</td><td>Quicksort &gt; Merge sort</td><td>Merge sort (preferred)</td></tr>
-            </tbody>
-          </table>
-        </section>
-
-        <section class="frame">
-          <h2>Radix sort</h2>
-          <ul>
-            <li><p>Not comparison-based; sorts by digit position using a stable sort at each pass</p></li>
-            <li><p><strong>LSD</strong>: process from the rightmost digit to the leftmost</p></li>
-            <li><p>Complexity: <strong>Theta(nk)</strong>, where n is the number of elements and k is the number of digit positions</p></li>
-            <li><p>The number of rounds (collection passes) equals the number of digits in the <strong>maximum value</strong>; a 4-digit maximum means exactly 4 rounds regardless of how many elements there are</p></li>
-          </ul>
-        </section>
-      </section>
-
-      <!-- Hashing -->
-      <section>
-        <section class="title-slide slide level1"><h1>Hashing</h1></section>
-
-        <section class="frame">
-          <h2>Map ADT and hash tables</h2>
-          <ul>
-            <li><p>A <strong>map</strong> associates each unique key with a value</p></li>
-            <li><p>Core operations: <code>insert(key, value)</code>, <code>get(key)</code>, <code>remove(key)</code>, <code>contains(key)</code></p></li>
-            <li><p>A <strong>hash table</strong> is a concrete data structure implementing the map (or set) ADT</p></li>
-            <li><p>Pipeline: key → hash function → hash code → compression → table index</p></li>
-            <li><p>Average-case operations: <strong>O(1)</strong></p></li>
-            <li><p>A hash table is <strong>not an ADT</strong>: it specifies concrete storage (array + hash function + collision resolution) and therefore has implementation details baked in</p></li>
-          </ul>
-        </section>
-
-        <section class="frame">
-          <h2>Collision handling: chaining</h2>
-          <ul>
-            <li><p>Each table slot holds a linked list of all items that hash to that index</p></li>
-            <li><p>Easy to represent; the table never becomes "full"</p></li>
-            <li><p>Degrades to O(n) if one bucket grows very long</p></li>
-          </ul>
-          <pre data-xleftmargin="3pt" data-numbersep="0.5em" data-frame="leftline"
-               data-fontsize="\small" data-tabsize="2"><code class="language-text">h(x) = x,  table size = 10
-
-table[0] -> (10,"item1") -> (20,"item2")
-table[6] -> (16,"item3") -> (86,"item4")
-table[9] -> ( 9,"item5")</code></pre>
-        </section>
-
-        <section class="frame">
-          <h2>Open addressing: probing strategies</h2>
-          <table>
-            <thead>
-              <tr><th>Strategy</th><th>Probe formula</th><th>Problem</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Linear probing</td><td>(h(k) + i) % m</td><td>Primary clustering</td></tr>
-              <tr><td>Quadratic probing</td><td>(h(k) + i²) % m</td><td>Secondary clustering</td></tr>
-              <tr><td>Double hashing</td><td>(h1(k) + i·h2(k)) % m</td><td>Fewest clusters</td></tr>
-            </tbody>
-          </table>
-          <ul>
-            <li><p>For quadratic probing, trace each probe one by one: start at i=0, then i=1, i=2, etc.; apply modulo the table size at every step; stop at the first empty slot</p></li>
-          </ul>
-        </section>
-      </section>
-
-      <!-- BST -->
-      <section>
-        <section class="title-slide slide level1"><h1>Binary Search Tree (BST)</h1></section>
-
-        <section class="frame">
-          <h2>BST property and search</h2>
-          <ul>
-            <li><p><strong>BST property</strong>: for every node, all values in its left subtree are smaller; all in its right subtree are larger</p></li>
-            <li><p>Search: compare key with current node; go left if smaller, right if larger; stop when found or null</p></li>
-            <li><p>BST search runs in O(h); the height is <strong>not always log n</strong>: it is O(log n) only for a balanced tree, and O(n) for a skewed tree</p></li>
-          </ul>
-          <pre data-xleftmargin="3pt" data-numbersep="0.5em" data-frame="leftline"
-               data-fontsize="\small" data-tabsize="2"><code class="language-cpp">Node* search(Node* root, int key) {
-    if (root == NULL || root-&gt;data == key)
-        return root;
-    if (key &lt; root-&gt;data)
-        return search(root-&gt;left, key);
-    else
-        return search(root-&gt;right, key);
-}</code></pre>
-        </section>
-
-        <section class="frame">
-          <h2>BST insertion</h2>
-          <pre data-xleftmargin="3pt" data-numbersep="0.5em" data-frame="leftline"
-               data-fontsize="\small" data-tabsize="2"><code class="language-cpp">Node* insert(Node* root, int key) {
-    if (root == NULL) return new Node(key);
-    if (key &lt; root-&gt;data)
-        root-&gt;left = insert(root-&gt;left, key);
-    else if (key &gt; root-&gt;data)
-        root-&gt;right = insert(root-&gt;right, key);
-    return root;
-}</code></pre>
-          <ul>
-            <li><p>When tracing an insert, list <strong>every node visited</strong> from root to insertion point; at each node compare and go left or right; when the child is null, that is where the new node goes</p></li>
-          </ul>
-        </section>
-
-        <section class="frame">
-          <h2>BST deletion</h2>
-          <ul>
-            <li><p><strong>No child</strong>: remove node directly</p></li>
-            <li><p><strong>One child</strong>: bypass node, connect parent directly to that child</p></li>
-            <li><p><strong>Two children</strong>: replace with the <strong>inorder successor</strong> (smallest value in the right subtree), then delete the successor</p></li>
-          </ul>
-        </section>
-
-        <section class="frame">
-          <h2>BST traversals</h2>
-          <div class="two-col">
-            <div class="text-col">
+            <li><strong>Question:</strong> Which directive opens this guard?</li>
+            <li class="fragment"><strong>Answer: <code>#ifndef METER_HPP</code>.</strong>
               <ul>
-                <li><p><strong>Inorder</strong> (left, root, right): visits nodes in <strong>ascending sorted order</strong></p></li>
-                <li><p><strong>Preorder</strong> (root, left, right): useful for copying or serializing the structure</p></li>
-                <li><p><strong>Postorder</strong> (left, right, root): useful for freeing or deleting all nodes</p></li>
-                <li><p><strong>Level order</strong>: breadth-first; uses a queue; visits level by level</p></li>
+                <li>The first inclusion defines <code>METER_HPP</code>.</li>
+                <li>Later inclusions skip the class definition.</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+      </section>
+
+      <section>
+        <section id="topic-memory" class="title-slide slide level1">
+          <h1>Memory Ownership</h1>
+        </section>
+
+        <section id="ownership" class="frame">
+          <h2>An object that owns an array</h2>
+          <p>A default copy of an owning pointer leaves two objects sharing one array.</p>
+          <table>
+            <thead><tr><th scope="col">Rule of Three operation</th><th scope="col">Responsibility</th></tr></thead>
+            <tbody>
+              <tr><td>Destructor</td><td>Free the array with <code>delete[]</code>.</td></tr>
+              <tr><td>Copy constructor</td><td>Copy the elements into a newly allocated array.</td></tr>
+              <tr><td>Copy assignment</td><td>Safely replace the destination’s array with an independent copy.</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <ul>
+              <li><strong>Q1.</strong> How do you free the array created by <code>int* buffer = new int[12]</code>?</li>
+              <li class="fragment" data-fragment-index="0"><strong>A1. <code>delete[] buffer</code>.</strong>
+                <ul>
+                  <li>Use <code>delete</code> for a single object allocated with <code>new</code>.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="sd-mt-2">
+            <ul>
+              <li class="fragment" data-fragment-index="1"><strong>Q2.</strong> Which operations run for <code>Buffer b = a</code>, then <code>b = c</code>, then scope exit?</li>
+              <li class="fragment" data-fragment-index="2"><strong>A2. Copy construction → copy assignment → destruction.</strong>
+                <ul>
+                  <li>Each copy owns its own array.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </section>
+
+      <section>
+        <section id="topic-analysis" class="title-slide slide level1">
+          <h1>Algorithm Analysis</h1>
+        </section>
+
+        <section id="cases" class="frame">
+          <h2>Count the work for a given input</h2>
+          <p>A full array scan tests every element.</p>
+          <pre data-fontsize="small"><code class="language-cpp">int hits = 0;
+for (int i = 0; i &lt; n; ++i)
+  if (a[i] == 7) ++hits;</code></pre>
+          <ul>
+            <li>Count one step per initialization, test, or increment.</li>
+            <li><strong>Question:</strong> How many steps run in the best case?</li>
+            <li class="fragment"><strong>Answer:</strong> With no sevens, the loop takes <strong>3n + 3</strong> steps.
+              <table>
+                <thead><tr><th scope="col">Initializations</th><th scope="col">Loop tests</th><th scope="col">Element tests</th><th scope="col">Index increments</th></tr></thead>
+                <tbody>
+                  <tr><td>2</td><td>n + 1</td><td>n</td><td>n</td></tr>
+                </tbody>
+              </table>
+              <ul>
+                <li>An array of all sevens adds <code>n</code> increments of <code>hits</code> in the worst case.</li>
+                <li>The average count depends on how often 7 occurs.</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <section id="cases-compare" class="frame">
+          <h2>Compare inputs of the same size</h2>
+          <p>A running-time case describes which inputs contribute to a cost estimate.</p>
+          <table>
+            <thead><tr><th scope="col">Case</th><th scope="col">Sequential search in an array of n items</th></tr></thead>
+            <tbody>
+              <tr><td>Best</td><td>A first-position match takes one comparison.</td></tr>
+              <tr><td>Worst</td><td>A missing key takes n comparisons.</td></tr>
+              <tr><td>Average</td><td>A uniformly placed match takes (n + 1)/2 comparisons on average.</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><strong>Question:</strong> Every trial puts the target first. Why does this tell us little about general performance?</li>
+            <li class="fragment"><strong>Answer: It measures only the best case.</strong>
+              <ul><li>The worst case gives a guarantee for every input of that size.</li>
+              <li>An average needs an assumption about which inputs occur.</li></ul>
+            </li>
+          </ul>
+        </section>
+
+        <section id="growth" class="frame">
+          <h2>Find the dominant term</h2>
+          <p>The fastest-growing term determines the tight bound, written <strong>Θ</strong>.</p>
+          <table>
+            <thead><tr><th scope="col">Work function</th><th scope="col">Tight growth rate</th></tr></thead>
+            <tbody>
+              <tr><td>12</td><td>Θ(1), constant</td></tr>
+              <tr><td>4 log₂ n + 8</td><td>Θ(log n), logarithmic</td></tr>
+              <tr><td>3n + log₂ n</td><td>Θ(n), linear</td></tr>
+              <tr><td>2n² + 7n</td><td>Θ(n²), quadratic</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><strong>Θ</strong> bounds growth from above (<strong>O</strong>) and below (<strong>Ω</strong>).</li>
+            <li><strong>Question:</strong> Rank <code>n + 4</code>, <code>9</code>, <code>n² + n</code>, and <code>2 log₂ n</code> by growth.</li>
+            <li class="fragment"><strong>Answer: 9, 2 log₂ n, n + 4, n² + n.</strong>
+              <ul><li>The <code>n²</code> term gives <code>n² + n</code> a tight bound of <strong>Θ(n²)</strong>.</li></ul>
+            </li>
+          </ul>
+        </section>
+      </section>
+
+      <section>
+        <section id="topic-binary-search" class="title-slide slide level1">
+          <h1>Binary Search</h1>
+        </section>
+
+        <section id="binary-search" class="frame">
+          <h2>Why binary search can discard half</h2>
+          <p>Sorted order tells binary search which half can still contain the target.</p>
+          <ul>
+            <li>An unsorted array can put the target in the half you discard.</li>
+            <li>Search for 15 in <code>[2, 5, 8, 11, 15, 20, 24]</code>.</li>
+            <li>Use the lower middle index when two middle positions remain.</li>
+          </ul>
+          <div>
+            <ul>
+              <li><strong>Q1.</strong> How does sorted order guide the search for 15?</li>
+              <li class="fragment" data-fragment-index="0"><strong>A1. 11 → 20 → 15.</strong>
+                <ul>
+                  <li>15 is greater than 11, so keep <code>[15, 20, 24]</code>.</li>
+                  <li>15 is less than 20, so keep <code>[15]</code>.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="sd-mt-2">
+            <ul>
+              <li class="fragment" data-fragment-index="1"><strong>Q2.</strong> What are the best and worst search times on a sorted array?</li>
+              <li class="fragment" data-fragment-index="2"><strong>A2. Best: Θ(1). Worst: Θ(log n).</strong>
+                <ul>
+                  <li>A midpoint match ends the search immediately.</li>
+                  <li>Each miss discards half the remaining range.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </section>
+
+      <section>
+        <section id="topic-recursion" class="title-slide slide level1">
+          <h1>Recursion</h1>
+        </section>
+
+        <section id="recursion" class="frame">
+          <h2>Sum work across a recursion tree</h2>
+          <p>The work on a level is the sum of its node labels.</p>
+          <ul>
+            <li>Each call splits into two half-size calls until each leaf costs 1.</li>
+          </ul>
+          <pre data-fontsize="small"><code class="language-text">             n
+          /     \
+        n/2     n/2
+       /   \   /   \
+     n/4  n/4 n/4  n/4</code></pre>
+          <ul>
+            <li><strong>Question:</strong> For n = 8, what is the total work?</li>
+            <li class="fragment"><strong>Answer:</strong> Each level costs 8, for a total of <strong>8 + 8 + 8 + 8 = 32</strong>.
+              <ul>
+                <li>At the third level, four calls cost 2 each.</li>
+                <li>For powers of two, the tree has <strong>1 + log₂ n</strong> levels.</li>
+                <li>The total work is <strong>n(1 + log₂ n)</strong>, or <strong>Θ(n log n)</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+      </section>
+
+      <section>
+        <section id="topic-templates" class="title-slide slide level1">
+          <h1>C++ Templates</h1>
+        </section>
+
+        <section id="reference-template" class="frame">
+          <h2>Write a generic swap</h2>
+          <p>A function template lets one swap function work with different types.</p>
+          <ul>
+            <li><strong>Question:</strong> Write one function template that swaps either two integers or two doubles.</li>
+            <li class="fragment"><strong>Answer:</strong> Use <strong>two reference parameters</strong> to change the caller’s variables.
+              <pre data-fontsize="small"><code class="language-cpp">template &lt;typename T&gt;
+void exchange(T&amp; left, T&amp; right) {
+  T saved = left;  // Preserve the first value.
+  left = right;
+  right = saved;
+}</code></pre>
+            </li>
+          </ul>
+        </section>
+
+        <section id="header-template" class="frame">
+          <h2>Where a template definition belongs</h2>
+          <p>A template definition must be visible where the compiler instantiates it.</p>
+          <pre data-fontsize="small"><code class="language-cpp">#ifndef PICK_HPP
+#define PICK_HPP
+
+template &lt;typename T&gt;
+T larger(T a, T b) { return a &lt; b ? b : a; }
+
+#endif</code></pre>
+          <ul>
+            <li><strong>Question:</strong> A second source file calls <code>larger(2.5, 3.5)</code>. Where should the definition go?</li>
+            <li class="fragment"><strong>Answer: In the included header.</strong> The compiler needs the body to instantiate <code>larger&lt;double&gt;</code>.</li>
+          </ul>
+        </section>
+      </section>
+
+      <section>
+        <section id="topic-queues" class="title-slide slide level1">
+          <h1>Linked Queues</h1>
+        </section>
+
+        <section id="queue-ends" class="frame">
+          <h2>Choose the ends of a linked queue</h2>
+          <p>A singly linked queue can enqueue and dequeue in constant time with two pointers.</p>
+          <pre data-fontsize="small"><code class="language-text">head → 4 → 9 ← tail</code></pre>
+          <ul>
+            <li><strong>Question:</strong> The queue holds 4, then 9. Where should you enqueue 12 and dequeue 4?</li>
+            <li class="fragment"><strong>Answer: Append 12 at the tail. Remove 4 at the head.</strong>
+              <ul><li>A <code>tail</code> pointer reaches the last node directly.</li>
+              <li>Moving <code>head</code> to <code>head-&gt;next</code> removes the oldest item from the queue.</li>
+              <li>Removing the tail instead requires finding its predecessor.</li>
+                <li>When the last node is removed, reset both pointers to <code>nullptr</code>.</li></ul>
+            </li>
+          </ul>
+        </section>
+
+        <section id="queue" class="frame">
+          <h2>Enqueue at the head</h2>
+          <p>In a queue that enqueues at the head, the tail holds the oldest item.</p>
+          <ul>
+            <li>Both <code>head</code> and <code>tail</code> start at <code>nullptr</code>.</li>
+          </ul>
+          <pre data-fontsize="small"><code class="language-cpp">Node* node = head;         // Save the previous first node.
+Node* n = new Node(value);
+n-&gt;next = node;
+if (tail == nullptr) tail = n;
+head = n;</code></pre>
+          <ul>
+            <li><strong>Question:</strong> Where do <code>head</code> and <code>tail</code> point after inserting 4, then 9?</li>
+            <li class="fragment"><strong>Answer:</strong> After inserting 9, <strong><code>head</code> points to 9</strong> and <strong><code>tail</code> points to 4</strong>.
+              <table>
+                <thead><tr><th scope="col">Insertion</th><th scope="col">Links from the head</th><th scope="col">Tail points to</th></tr></thead>
+                <tbody>
+                  <tr><td>Enqueue 4</td><td><code>4 → nullptr</code></td><td>Node 4</td></tr>
+                  <tr><td>Enqueue 9</td><td><code>9 → 4 → nullptr</code></td><td>Node 4</td></tr>
+                </tbody>
+              </table>
+            </li>
+          </ul>
+        </section>
+      </section>
+
+      <section>
+        <section id="topic-sorting" class="title-slide slide level1">
+          <h1>Sorting</h1>
+        </section>
+
+        <section id="partition" class="frame">
+          <h2>Trace a Hoare partition</h2>
+          <p>Quicksort partitions around a saved pivot before recursively sorting the two ranges.</p>
+          <pre data-fontsize="small"><code class="language-text">[14, 4, 12, 8, 3, 11, 6]</code></pre>
+          <ul>
+            <li>Save the middle value, <strong>8</strong>, as the pivot.</li>
+            <li>The left scan stops at the first value ≥ 8.</li>
+            <li>The right scan stops at the first value ≤ 8.</li>
+            <li>Swap only while the left index is smaller than the right.</li>
+            <li>Move both indices inward after each swap.</li>
+            <li>The split marks the boundary between ranges.</li>
+            <li><strong>Question:</strong> What does the array contain when the scans meet?</li>
+            <li class="fragment"><strong>Answer:</strong> The scans meet at index 3 with <strong><code>[6, 4, 3, 8, 12, 11, 14]</code></strong>.
+              <table>
+                <thead><tr><th scope="col">Swap</th><th scope="col">Array after the swap</th></tr></thead>
+                <tbody>
+                  <tr><td>14 ↔ 6</td><td><code>[6, 4, 12, 8, 3, 11, 14]</code></td></tr>
+                  <tr><td>12 ↔ 3</td><td><code>[6, 4, 3, 8, 12, 11, 14]</code></td></tr>
+                </tbody>
+              </table>
+            </li>
+          </ul>
+        </section>
+
+        <section id="sort" class="frame">
+          <h2>Why merge sort fits linked lists</h2>
+          <p>Merge sort splits a list into halves and merges the sorted halves by relinking nodes.</p>
+          <ul>
+            <li>A list with at most one node is already sorted.</li>
+            <li>Recursively sort each half.</li>
+            <li>Compare the two front nodes and link the smaller one next.</li>
+            <li>Attach the remaining nodes when one half runs out.</li>
+            <li><strong>Question:</strong> Merge <code>2 → 8</code> and <code>3 → 5</code>. Why does the merge suit a linked list?</li>
+            <li class="fragment"><strong>Answer: <code>2 → 3 → 5 → 8</code>.</strong>
+              <ul><li>Each comparison needs only the current front nodes.</li>
+              <li>Following <code>next</code> links costs Θ(n) across each merge level.</li>
+              <li>Across Θ(log n) levels, merge sort takes Θ(n log n) time.</li></ul>
+            </li>
+          </ul>
+        </section>
+      </section>
+
+      <section>
+        <section id="topic-hashing" class="title-slide slide level1">
+          <h1>Hashing</h1>
+        </section>
+
+        <section id="hash-collisions" class="frame">
+          <h2>What happens when two keys hash to one bucket?</h2>
+          <p>A collision strategy determines where the second key can go.</p>
+          <table>
+            <thead><tr><th scope="col">Strategy</th><th scope="col">After a collision</th></tr></thead>
+            <tbody>
+              <tr><td>Separate chaining</td><td>Keep both entries in the same bucket.</td></tr>
+              <tr><td>Linear probing</td><td>Try offsets 1, 2, 3, … in the array.</td></tr>
+              <tr><td>Quadratic probing</td><td>Try offsets 1, 4, 9, … from the home bucket.</td></tr>
+              <tr><td>Double hashing</td><td>A second hash determines the step size.</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><strong>Question:</strong> The home bucket is 3. Buckets 3 and 4 are full in an 11-slot table. Where does each probing method try next?</li>
+            <li class="fragment"><strong>Answer: Linear tries 5. Quadratic tries 7.</strong></li>
+          </ul>
+        </section>
+
+        <section id="probing" class="frame">
+          <h2>Quadratic probing</h2>
+          <p>After a collision, quadratic probing tries squared offsets from the original hash.</p>
+          <ul>
+            <li>A collision occurs when the initial bucket is occupied.</li>
+            <li>Probe <code>(26 + i²) % 11</code> for <code>i = 0, 1, 2, …</code>.</li>
+            <li>Only buckets 4, 5, and 8 are occupied.</li>
+            <li><strong>Question:</strong> Which bucket receives key 26?</li>
+            <li class="fragment"><strong>Answer:</strong> Bucket <strong>2</strong> is the first open bucket.
+              <table>
+                <thead><tr><th scope="col">Probe i</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+                <tbody>
+                  <tr><td>Bucket</td><td>4</td><td>5</td><td>8</td><td>2</td></tr>
+                  <tr><td>State</td><td>occupied</td><td>occupied</td><td>occupied</td><td>first open</td></tr>
+                </tbody>
+              </table>
+              <ul>
+                <li>The last probe wraps around to <code>(26 + 3²) % 11 = 2</code>.</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+      </section>
+
+      <section>
+        <section id="topic-bst" class="title-slide slide level1">
+          <h1>Binary Search Trees</h1>
+        </section>
+
+        <section id="bst-order" class="frame">
+          <h2>What makes a binary search tree?</h2>
+          <p>A binary search tree orders the keys in every subtree.</p>
+          <div class="text-columns">
+            <div>
+              <ul>
+                <li>Each node has at most two children.</li>
+                <li>Every key in its left subtree is smaller.</li>
+                <li>Every key in its right subtree is larger.</li>
+                <li>For example, 29 is right of 23 but still left of 37.</li>
               </ul>
             </div>
-            <div class="code-col">
-              <pre data-xleftmargin="3pt" data-numbersep="0.5em" data-frame="leftline"
-                   data-fontsize="\small" data-tabsize="2"><code class="language-cpp">void inorder(Node* root) {
-    if (root == NULL) return;
-    inorder(root-&gt;left);
-    visit(root);        // middle
-    inorder(root-&gt;right);
-}
-void preorder(Node* root) {
-    if (root == NULL) return;
-    visit(root);        // first
-    preorder(root-&gt;left);
-    preorder(root-&gt;right);
+            <div>
+          <img src="../_static/images/cop3530/tree/final_review_bst.svg" width="420" alt="BST rooted at 37. Its children are 23 and 45. The children of 23 are 12 and 29. The children of 45 are 41 and 56. Node 1 is the left child of 12.">
+            </div>
+          </div>
+          <ul>
+            <li><strong>Question:</strong> How does tree shape affect the worst-case search time?</li>
+            <li class="fragment"><strong>Answer:</strong> <strong>Θ(log n)</strong> in a balanced tree. <strong>Θ(n)</strong> in a chain.</li>
+          </ul>
+        </section>
+
+        <section id="bst-object" class="frame">
+          <h2>Construct a BST from an empty root</h2>
+          <p>The constructor sets the root to <code>nullptr</code>.</p>
+          <div class="text-columns">
+            <div>
+              <ul>
+                <li>The BST stores a <code>Node* root</code> pointer.</li>
+                <li>The first call to <code>add</code> creates the root.</li>
+              </ul>
+          <pre data-fontsize="small"><code class="language-cpp">BST::BST() : root(nullptr) {}
+
+int main() {
+  BST tree;
+  for (int key : {37, 23, 45, 12,
+                  29, 41, 56, 1})
+    tree.add(key);
 }</code></pre>
+            </div>
+            <div>
+          <img src="../_static/images/cop3530/tree/final_review_bst.svg" width="420" alt="BST rooted at 37. Its children are 23 and 45. The children of 23 are 12 and 29. The children of 45 are 41 and 56. Node 1 is the left child of 12.">
             </div>
           </div>
         </section>
 
-        <section class="frame">
-          <h2>BST height and efficiency</h2>
+        <section id="bst-insert" class="frame">
+          <h2>Insert at the first empty link</h2>
+          <p>Insertion follows one search path and attaches the new key as a leaf.</p>
+          <div class="text-columns">
+            <div>
+              <pre data-fontsize="small"><code class="language-cpp" tabindex="0">Node* insert(Node* p, int key) {
+  if (!p) return new Node(key);
+  if (key &lt; p-&gt;getData())
+    p-&gt;setLeft(
+        insert(p-&gt;getLeft(), key));
+  else if (key &gt; p-&gt;getData())
+    p-&gt;setRight(
+        insert(p-&gt;getRight(), key));
+  return p;  // Keep the subtree root.
+}
+
+void BST::add(int key) {
+  root = insert(root, key);
+}</code></pre>
+            </div>
+            <div>
+              <img src="../_static/images/cop3530/tree/final_review_bst.svg" width="420" alt="BST rooted at 37. Its children are 23 and 45. The children of 23 are 12 and 29. The children of 45 are 41 and 56. Node 1 is the left child of 12.">
+            </div>
+          </div>
           <ul>
-            <li><p>All BST operations: O(h), where h is the height</p></li>
-            <li><p>Balanced: h = O(log n), so O(log n) per operation</p></li>
-            <li><p>Skewed: h = O(n), so O(n) per operation</p></li>
-            <li><p>Solutions: AVL, Red-Black, B-tree maintain balance automatically</p></li>
+            <li><strong>Question:</strong> If you add 33 to the pictured tree, which keys do you compare?</li>
+            <li class="fragment"><strong>Answer:</strong> <strong>37 → 23 → 29.</strong> The new leaf becomes the right child of 29.</li>
           </ul>
-          <pre data-xleftmargin="3pt" data-numbersep="0.5em" data-frame="leftline"
-               data-fontsize="\small" data-tabsize="2"><code class="language-text">Insert 1, 2, 3, 4, 5 in sorted order:
-1
- \
-  2
-   \
-    3    <- height = n - 1; search is O(n), not O(log n)</code></pre>
+        </section>
+
+        <section id="bst-code-release" class="frame">
+          <h2>Destroy a BST in post-order</h2>
+          <p>The destructor frees each node after both of its subtrees.</p>
+          <div class="text-columns">
+            <div>
+          <pre data-fontsize="small"><code class="language-cpp">void release(Node* p) {
+  if (!p) return;
+  release(p-&gt;getLeft());
+  release(p-&gt;getRight());
+  delete p;  // Both children are gone.
+}
+
+BST::~BST() {
+  release(root);
+}</code></pre>
+            </div>
+            <div>
+          <img src="../_static/images/cop3530/tree/final_review_bst.svg" width="420" alt="BST rooted at 37. Its children are 23 and 45. The children of 23 are 12 and 29. The children of 45 are 41 and 56. Node 1 is the left child of 12.">
+            </div>
+          </div>
+          <ul>
+            <li><strong>Question:</strong> Why does the destructor delete 37 last?</li>
+            <li class="fragment"><strong>Answer:</strong> It needs the root’s child pointers to reach both subtrees.</li>
+          </ul>
+        </section>
+
+        <section id="bst-walk" class="frame">
+          <h2>Four traversals of the same tree</h2>
+          <p>The traversal rule determines when each key appears in the output.</p>
+          <div class="text-columns">
+            <div>
+              <table class="compact">
+                <thead><tr><th scope="col">Traversal</th><th scope="col">Visit rule</th><th scope="col">Output</th></tr></thead>
+                <tbody>
+                  <tr><td>Pre-order</td><td>Node, left, right</td><td><code>37 23 12 1 29 45 41 56</code></td></tr>
+                  <tr><td>In-order</td><td>Left, node, right</td><td><code>1 12 23 29 37 41 45 56</code></td></tr>
+                  <tr><td>Post-order</td><td>Left, right, node</td><td><code>1 12 29 23 41 56 45 37</code></td></tr>
+                  <tr><td>Level order</td><td>Level by level</td><td><code>37 23 45 12 29 41 56 1</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+          <img src="../_static/images/cop3530/tree/final_review_bst.svg" width="420" alt="BST rooted at 37. Its children are 23 and 45. The children of 23 are 12 and 29. The children of 45 are 41 and 56. Node 1 is the left child of 12.">
+            </div>
+          </div>
+        </section>
+
+        <section id="bst-code-walk" class="frame">
+          <h2>Print BST keys in-order</h2>
+          <p>Printing each key between the two recursive calls produces ascending order.</p>
+          <div class="text-columns">
+            <div>
+              <pre data-fontsize="small"><code class="language-cpp" tabindex="0">void printInOrder(Node* p) {
+  if (!p) return;
+  printInOrder(p-&gt;getLeft());
+  std::cout &lt;&lt; p-&gt;getData() &lt;&lt; ' ';
+  printInOrder(p-&gt;getRight());
+}
+
+void BST::traversal() const {
+  printInOrder(root);
+  std::cout &lt;&lt; '\n';
+}</code></pre>
+            </div>
+            <div>
+              <img src="../_static/images/cop3530/tree/final_review_bst.svg" width="420" alt="BST rooted at 37. Its children are 23 and 45. The children of 23 are 12 and 29. The children of 45 are 41 and 56. Node 1 is the left child of 12.">
+            </div>
+          </div>
+          <ul>
+            <li><strong>Question:</strong> Which keys print before the call at 37 prints its own key?</li>
+            <li class="fragment"><strong>Answer:</strong> <strong>1 12 23 29</strong> from the left subtree. Then 37 prints, followed by <strong>41 45 56</strong>.</li>
+          </ul>
         </section>
       </section>
 
-      <!-- Heaps -->
       <section>
-        <section class="title-slide slide level1"><h1>Heaps</h1></section>
-
-        <section class="frame">
-          <h2>Heap properties and storage</h2>
-          <ul>
-            <li><p>Logically a <strong>complete binary tree</strong>: all levels full except possibly the last, filled left to right</p></li>
-            <li><p><strong>Max-heap</strong>: every parent &ge; its children; root holds the maximum</p></li>
-            <li><p><strong>Physically stored as a flat array</strong>; navigation by arithmetic, not pointers</p></li>
-            <li><p>Index formulas (0-based): left child = 2i+1, right child = 2i+2, parent = floor((i-1)/2)</p></li>
-            <li><p>A common misconception: the heap is a complete binary tree <em>logically</em>, but is <em>physically stored as a flat array</em>; there are no pointer fields, only index arithmetic</p></li>
-          </ul>
+        <section id="topic-heaps" class="title-slide slide level1">
+          <h1>Heaps</h1>
         </section>
 
-        <section class="frame">
-          <h2>Heap insert and remove</h2>
-          <ul>
-            <li><p><strong>Insert</strong>: add new value at the next open leaf; sift <strong>up</strong> (swap with parent) until heap property is restored</p></li>
-            <li><p><strong>Remove (max/min)</strong>: save root value; move last leaf to root; sift <strong>down</strong> (swap with larger child) until restored</p></li>
-            <li><p>Both cost at most one swap per level: <strong>O(log N)</strong></p></li>
-            <li><p>Insert is O(log N) because a complete binary tree with N nodes <strong>always</strong> has height exactly floor(log₂N); the complete-tree shape guarantees this, unlike a BST</p></li>
-          </ul>
-        </section>
-
-        <section class="frame">
-          <h2>Heapify and heapsort</h2>
-          <ul>
-            <li><p><strong>Heapify</strong>: convert an unsorted array into a valid heap in-place</p>
+        <section id="heap" class="frame">
+          <h2>Read a max-heap as a tree and an array</h2>
+          <p>In a max-heap, each parent is at least as large as each of its children.</p>
+          <div class="text-columns">
+            <div>
+              <table>
+                <thead><tr><th scope="col">Index</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+                <tbody><tr><th scope="row">Value</th><td>72</td><td>58</td><td>63</td><td>55</td><td>16</td><td>44</td></tr></tbody>
+              </table>
               <ul>
-                <li><p>Skip leaf nodes (indices floor(N/2) through N-1); they are already valid</p></li>
-                <li><p>Sift-down every internal node from index floor(N/2)-1 (the last internal node) down to 0</p></li>
-                <li><p>Tip: draw the tree from the array, locate where the heap property is violated, and fix bottom-up</p></li>
-                <li><p>Total cost: <strong>O(N)</strong>, cheaper than N separate inserts</p></li>
+                <li>The array stores the keys in level order.</li>
+                <li>The number below each node is its array index.</li>
+                <li>A heap is a <strong>complete binary tree</strong>.
+                  <ul>
+                    <li>Every level above the last is full.</li>
+                    <li>The last level fills from the left.</li>
+                  </ul>
+                </li>
+                <li>The maximum, <strong>72</strong>, is at index 0.</li>
+              </ul>
+            </div>
+            <div>
+              <img width="430" src="../_static/images/cop3530/heap/heap_array_black.svg"
+                alt="Max-heap with 72 at index 0. Its children are 58 and 63. The children of 58 are 55 and 16. The left child of 63 is 44.">
+            </div>
+          </div>
+          <ul>
+            <li>At index <code>i</code>, look left at <code>2i + 1</code> and right at <code>2i + 2</code>.</li>
+            <li><strong>Question:</strong> Where does the array store the two children of 58?</li>
+            <li class="fragment"><strong>Answer:</strong> <strong>55 at index 3</strong> and <strong>16 at index 4</strong>.</li>
+          </ul>
+        </section>
+
+        <section id="heap-insert" class="frame">
+          <h2>Running time of heap operations</h2>
+          <p>A sift follows one path through a tree of logarithmic height.</p>
+          <table>
+            <thead><tr><th scope="col">Max-heap operation</th><th scope="col">Worst-case time</th><th scope="col">Reason</th></tr></thead>
+            <tbody>
+              <tr><td>Read the maximum</td><td>Θ(1)</td><td>Read the root at index 0.</td></tr>
+              <tr><td>Insert</td><td><strong>Θ(log n)</strong></td><td>A new leaf can sift up to the root.</td></tr>
+              <tr><td>Remove the maximum</td><td>Θ(log n)</td><td>The replacement root can sift down to a leaf.</td></tr>
+              <tr><td>Search for a key</td><td>Θ(n)</td><td>The search may check every node.</td></tr>
+              <tr><td>Build a heap bottom-up</td><td><strong>Θ(n)</strong></td><td>Most nodes are near the leaves.</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li>Assume the array has room for the new value.</li>
+            <li><strong>Question:</strong> How does insertion time change between a leaf that stays in place and one that rises to the root?</li>
+            <li class="fragment"><strong>Answer: Θ(1) if it stays. Θ(log n) if it reaches the root.</strong></li>
+          </ul>
+        </section>
+
+        <section id="heapify-worked" class="frame">
+          <h2>Trace bottom-up heapify</h2>
+          <p>A bottom-up build repairs each parent after its child subtrees are heaps.</p>
+          <ul>
+            <li>Start at the last parent, index <code>⌊n/2⌋ − 1</code>.</li>
+            <li>For seven values, process indices <strong>2 → 1 → 0</strong>.</li>
+          </ul>
+          <img width="1300" src="../_static/images/cop3530/heap/heapify_trace.svg"
+            alt="Start with [77, 55, 92, 67, 98, 24, 42]. At index 2, 92 already exceeds both children. At index 1, swap 55 with 98. At index 0, swap 77 with 98. The final max-heap is [98, 77, 92, 67, 55, 24, 42].">
+          <ul>
+            <li>Swap with the larger child only if it exceeds the parent.</li>
+          </ul>
+        </section>
+
+        <section id="heapify" class="frame">
+          <h2>Practice a two-level sift-down</h2>
+          <p>After a swap, continue sifting from the displaced value’s new index.</p>
+          <ul>
+            <li>Build a max-heap from <code>[4, 10, 3, 8, 2, 9]</code>.</li>
+            <li>Process indices <strong>2 → 1 → 0</strong>.</li>
+          </ul>
+          <div><strong>Questions:</strong></div>
+          <ul>
+            <li>What is the array after processing indices 2 and 1?</li>
+            <li class="fragment" data-fragment-index="0"><strong>Answer:</strong> <strong><code>[4, 10, 9, 8, 2, 3]</code></strong>
+              <ul>
+                <li>At index 2, swap 3 with its only child, 9.</li>
+                <li>At index 1, 10 already exceeds both children.</li>
               </ul>
             </li>
-            <li><p><strong>Heapsort</strong>: heapify (O(N)) + N-1 extract-max steps (O(N log N)) = <strong>O(N log N)</strong> total, in-place, not stable</p></li>
+            <li class="fragment" data-fragment-index="1">Which array do you get after sifting 4 down from the root?</li>
+            <li class="fragment" data-fragment-index="2"><strong>Answer:</strong> <strong><code>[10, 8, 9, 4, 2, 3]</code></strong>
+              <table>
+                <thead><tr><th scope="col">Swap</th><th scope="col">Array after the swap</th></tr></thead>
+                <tbody>
+                  <tr><td>4 ↔ 10</td><td><code>[10, 4, 9, 8, 2, 3]</code></td></tr>
+                  <tr><td>4 ↔ 8</td><td><code>[10, 8, 9, 4, 2, 3]</code></td></tr>
+                </tbody>
+              </table>
+            </li>
           </ul>
         </section>
       </section>
 
-      <!-- Brute Force and Backtracking -->
       <section>
-        <section class="title-slide slide level1"><h1>Brute Force and Backtracking</h1></section>
-
-        <section class="frame">
-          <h2>Brute force and the decision tree</h2>
-          <ul>
-            <li><p>Generate and test every possible candidate; correct but slow</p></li>
-            <li><p>Decision tree: each level represents one choice; each root-to-leaf path is one complete candidate</p></li>
-          </ul>
-          <table>
-            <thead>
-              <tr><th>Problem type</th><th>Candidates</th><th>Time complexity</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Permutations (order matters)</td><td>n!</td><td>O(n · n!)</td></tr>
-              <tr><td>Subsets (order doesn't matter)</td><td>2ⁿ</td><td>O(n · 2ⁿ)</td></tr>
-              <tr><td>Combinations C(n,k)</td><td>C(n,k)</td><td>O(k · C(n,k))</td></tr>
-              <tr><td>N-Queens (brute force)</td><td>Nⁿ</td><td>O(Nⁿ)</td></tr>
-            </tbody>
-          </table>
+        <section id="topic-graphs" class="title-slide slide level1">
+          <h1>Graphs</h1>
         </section>
 
-        <section class="frame">
-          <h2>Backtracking</h2>
-          <ul>
-            <li><p>Brute force with <strong>early termination</strong>: prune a branch as soon as a constraint is violated</p></li>
-            <li><p>Does not visit every leaf; avoids entire subtrees of invalid candidates</p></li>
-          </ul>
-          <table>
-            <thead>
-              <tr><th>Aspect</th><th>Brute force</th><th>Backtracking</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Visits all candidates?</td><td>Yes</td><td>No (prunes early)</td></tr>
-              <tr><td>Uses constraints?</td><td>Only at leaves</td><td>At every step</td></tr>
-              <tr><td>Can be faster?</td><td>No</td><td>Yes, often much faster</td></tr>
-              <tr><td>Worst-case complexity</td><td>Same</td><td>Same (when no pruning possible)</td></tr>
-            </tbody>
-          </table>
-        </section>
-      </section>
-
-      <!-- Graphs -->
-      <section>
-        <section class="title-slide slide level1"><h1>Graphs</h1></section>
-
-        <section class="frame">
-          <h2>Graph terminology and types</h2>
-          <ul>
-            <li><p><strong>Vertex</strong>: an entity; <strong>Edge</strong>: a connection; <strong>Degree</strong>: number of edges at a vertex</p></li>
-            <li><p><strong>Trees are a special case of graphs</strong>: connected, undirected, and acyclic</p></li>
-            <li><p>Graph properties are independent; a single graph can be directed AND weighted AND cyclic simultaneously; check each property independently and select all that apply:</p>
+        <section id="graph-type" class="frame">
+          <h2>Read the edges first</h2>
+          <p>An arrow shows which way you can follow an edge.</p>
+          <div class="text-columns">
+            <div>
+              <div><strong>Questions:</strong></div>
               <ul>
-                <li><p><strong>Directed</strong> or <strong>Undirected</strong></p></li>
-                <li><p><strong>Weighted</strong> or <strong>Unweighted</strong></p></li>
-                <li><p><strong>Cyclic</strong> or <strong>Acyclic</strong></p></li>
+                <li>How would you classify this campus graph?</li>
+                <li class="fragment" data-fragment-index="0"><strong>Answer:</strong> The graph is <strong>directed, cyclic, and unweighted</strong>.
+                  <ul>
+                    <li>Library → Cafe → Gym → Library forms a cycle.</li>
+                    <li>The edges carry no weights.</li>
+                  </ul>
+                </li>
+                <li class="fragment" data-fragment-index="1">What makes an undirected graph a tree?</li>
+                <li class="fragment" data-fragment-index="2"><strong>Answer:</strong> It is <strong>connected</strong> and has <strong>no cycles</strong>.</li>
+              </ul>
+            </div>
+            <div>
+              <img src="../_static/images/cop3530/graph/directed_graph.png" alt="One-way campus paths include Library to Cafe, Cafe to Gym, and Gym to Library." width="450">
+            </div>
+          </div>
+        </section>
+
+        <section id="graph-storage" class="frame">
+          <h2>Choose a graph representation</h2>
+          <p>The cost of listing neighbors depends on how the edges are stored.</p>
+          <table>
+            <thead><tr><th scope="col">Representation</th><th scope="col">Storage for V vertices and E edges</th><th scope="col">Neighbors of vertex u</th></tr></thead>
+            <tbody>
+              <tr><td>Adjacency list</td><td>Θ(V + E)</td><td>Read the entries in u’s list.</td></tr>
+              <tr><td>Adjacency matrix</td><td>Θ(V²)</td><td>Scan all V entries in row u.</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li>Each of 1,000 vertices has about three neighbors.</li>
+            <li><strong>Question:</strong> Which representation lets you visit those neighbors directly?</li>
+            <li class="fragment"><strong>Answer:</strong> An <strong>adjacency list</strong> stores just the existing neighbors of each vertex.
+              <ul><li>A matrix gives direct access when you only need to test one edge.</li></ul>
+            </li>
+          </ul>
+        </section>
+
+        <section id="traversals" class="frame">
+          <h2 id="topic-traversals">Choose a queue or a stack</h2>
+          <p>BFS and DFS differ in which waiting vertex they visit next.</p>
+          <table>
+            <thead><tr><th scope="col">Traversal</th><th scope="col">Worklist</th><th scope="col">Visit order</th></tr></thead>
+            <tbody>
+              <tr><td>Breadth-first search (BFS)</td><td>FIFO queue</td><td>Explore one distance level at a time.</td></tr>
+              <tr><td>Depth-first search (DFS)</td><td>Call stack or explicit LIFO stack</td><td>Follow one branch before backtracking.</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li>Use the specified neighbor order to break ties.</li>
+            <li>Mark visited vertices to avoid repeating a visit.</li>
+            <li><strong>Question:</strong> Which worklists let BFS explore by level and iterative DFS follow a branch?</li>
+            <li class="fragment"><strong>Answer: BFS uses a queue. Iterative DFS uses a stack.</strong></li>
+          </ul>
+        </section>
+
+        <section id="dfs" class="frame">
+          <h2 id="dfs-neighbor-order">Iterative DFS from A</h2>
+          <div class="text-columns">
+            <div>
+              <ul>
+                <li><p>Start at <strong>A</strong>.</p></li>
+                <li><p>Push unvisited neighbors alphabetically.</p>
+                  <ul>
+                    <li><p>The last neighbor pushed is on top.</p></li>
+                  </ul>
+
+                </li>
+              </ul>
+            </div>
+            <div>
+              <img src="../_static/images/cop3530/graph/BFS.png" alt="Undirected graph with edges A–B, A–C, B–D, C–D, D–E, and D–F." width="415">
+            </div>
+          </div>
+          <ul>
+            <li><p>The top of the stack is on the right.</p></li>
+          </ul>
+          <table class="compact">
+            <thead><tr><th scope="col">Action</th><th scope="col">Stack</th><th scope="col">Visit order</th></tr></thead>
+            <tbody>
+              <tr><td>Push A</td><td>[A]</td><td>—</td></tr>
+              <tr><td>Pop A. Push B, C.</td><td>[B, C]</td><td>A</td></tr>
+              <tr><td>Pop C. Push D.</td><td>[B, D]</td><td>A, C</td></tr>
+              <tr><td>Pop D. Push B, E, F.</td><td>[B, B, E, F]</td><td>A, C, D</td></tr>
+              <tr><td>Pop F. No new neighbors.</td><td>[B, B, E]</td><td>A, C, D, F</td></tr>
+              <tr><td>Pop E. No new neighbors.</td><td>[B, B]</td><td>A, C, D, F, E</td></tr>
+              <tr><td>Pop B. No new neighbors.</td><td>[B]</td><td>A, C, D, F, E, B</td></tr>
+              <tr><td>Pop B again. Skip it.</td><td>[]</td><td>A, C, D, F, E, B</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="dijkstra" class="frame">
+          <h2 id="topic-dijkstra">When is a distance final?</h2>
+          <p>With nonnegative weights, Dijkstra finalizes the closest remaining vertex first.</p>
+          <ul>
+            <li><strong>Initialize the distances.</strong>
+              <ul>
+                <li>Set the source distance to 0.</li>
+                <li>Set every other distance to ∞.</li>
+                <li>Push <code>(0, source)</code> into a min-heap.</li>
+              </ul>
+            </li>
+            <li><strong>Pop the smallest (distance, vertex) pair.</strong>
+              <ul>
+                <li>Skip a pair if its distance exceeds the recorded distance.</li>
+                <li>Finalize the vertex at its current distance.</li>
+              </ul>
+            </li>
+            <li><strong>Check each outgoing edge from u to v.</strong>
+              <ul>
+                <li>Compute <code>candidate = dist[u] + weight(u, v)</code>.</li>
+                <li>If the candidate is smaller than <code>dist[v]</code>, update <code>dist[v]</code>.</li>
+                <li>Push <code>(candidate, v)</code> for each improvement.</li>
               </ul>
             </li>
           </ul>
         </section>
 
-        <section class="frame">
-          <h2>Adjacency list vs adjacency matrix</h2>
+        <section id="dijkstra-practice" class="frame">
+          <h2>Trace Dijkstra from S</h2>
+          <p>From each finalized vertex, follow only its outgoing arrows.</p>
+          <div class="text-columns">
+            <div>
+              <div>
+                <ul>
+                  <li><strong>Q1.</strong> In what order does Dijkstra finalize the vertices?</li>
+                  <li class="fragment" data-fragment-index="0"><strong>A1. S → Q → P → R → T.</strong>
+                    <ul>
+                      <li>Skip the stale entry <code>(5, P)</code>.</li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+              <div class="sd-mt-2">
+                <ul>
+                  <li class="fragment" data-fragment-index="1"><strong>Q2.</strong> What is the shortest distance from S to each vertex?</li>
+                  <li class="fragment" data-fragment-index="2"><strong>A2. S=0, P=3, Q=2, R=5, T=8.</strong></li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div><strong>Directed edges (weight)</strong></div>
+              <ul>
+                <li>S → P (5), S → Q (2)</li>
+                <li>Q → P (1), Q → R (6)</li>
+                <li>P → R (2), P → T (7)</li>
+                <li>R → T (3)</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="dijkstra-result" class="frame">
+          <h2>Track the best distance after each step</h2>
+          <p>Each row shows the distances after checking one vertex’s outgoing edges.</p>
           <table>
-            <thead>
-              <tr><th>Aspect</th><th>Adjacency list</th><th>Adjacency matrix</th></tr>
-            </thead>
+            <thead><tr><th scope="col">Just finalized</th><th scope="col">S</th><th scope="col">P</th><th scope="col">Q</th><th scope="col">R</th><th scope="col">T</th></tr></thead>
             <tbody>
-              <tr><td>Space</td><td>O(V + E)</td><td>O(V²)</td></tr>
-              <tr><td>Check edge (u, v)</td><td>O(degree of u)</td><td>O(1)</td></tr>
-              <tr><td>List neighbors of u</td><td>O(degree of u)</td><td>O(V)</td></tr>
-              <tr><td>Best for</td><td>Sparse graphs</td><td>Dense graphs</td></tr>
+              <tr><td>S (0)</td><td>0</td><td>5</td><td>2</td><td>∞</td><td>∞</td></tr>
+              <tr><td>Q (2)</td><td>0</td><td>3</td><td>2</td><td>8</td><td>∞</td></tr>
+              <tr><td>P (3)</td><td>0</td><td>3</td><td>2</td><td>5</td><td>10</td></tr>
+              <tr><td>R (5)</td><td>0</td><td>3</td><td>2</td><td>5</td><td>8</td></tr>
+              <tr><td>T (8)</td><td>0</td><td>3</td><td>2</td><td>5</td><td>8</td></tr>
             </tbody>
           </table>
           <ul>
-            <li><p>For sparse graphs, the adjacency list has better <strong>time and space complexity</strong>: the matrix stores O(V²) entries even when most edges are absent, while the list uses only O(V+E)</p></li>
+            <li>The edge <strong>P → R</strong> lowers R’s distance from 8 to 5.</li>
+            <li>One shortest path to T is <strong>S → Q → P → R → T</strong>.
+              <ul>
+                <li>Its total weight is <strong>2 + 1 + 2 + 3 = 8</strong>.</li>
+              </ul>
+            </li>
           </ul>
-        </section>
-
-        <section class="frame">
-          <h2>BFS: breadth-first search</h2>
-          <ul>
-            <li><p>Uses a <strong>queue</strong> (FIFO): process closer vertices before farther ones</p></li>
-            <li><p>Mark vertices visited <strong>when enqueued</strong>, not when dequeued, to prevent a vertex from being pushed multiple times</p></li>
-          </ul>
-          <pre data-xleftmargin="3pt" data-numbersep="0.5em" data-frame="leftline"
-               data-fontsize="\small" data-tabsize="2"><code class="language-cpp">void bfs(const Graph&amp; g, int start) {
-    queue&lt;int&gt; q;
-    vector&lt;bool&gt; visited(g.size(), false);
-    visited[start] = true;   // mark on enqueue
-    q.push(start);
-    while (!q.empty()) {
-        int u = q.front(); q.pop();
-        for (int v : g.adj[u])
-            if (!visited[v]) {
-                visited[v] = true;  // mark on enqueue
-                q.push(v);
-            }
-    }
-}</code></pre>
-          <ul><li><p>Time complexity: O(V + E)</p></li></ul>
-        </section>
-
-        <section class="frame">
-          <h2>DFS: depth-first search</h2>
-          <ul>
-            <li><p>Uses a <strong>stack</strong> (LIFO): dive deep along one path before backtracking</p></li>
-            <li><p>Can also be implemented <strong>recursively</strong>, using the call stack implicitly</p></li>
-            <li><p>The best-fit ADT for iterative DFS is a <strong>Stack</strong>; when tracing with lexical order, push unvisited neighbors in <strong>reverse alphabetical order</strong> so the smallest letter pops first</p></li>
-          </ul>
-          <pre data-xleftmargin="3pt" data-numbersep="0.5em" data-frame="leftline"
-               data-fontsize="\small" data-tabsize="2"><code class="language-cpp">void dfs(const Graph&amp; g, int u, vector&lt;bool&gt;&amp; visited) {
-    visited[u] = true;
-    for (int v : g.adj[u])
-        if (!visited[v])
-            dfs(g, v, visited);
-}</code></pre>
-        </section>
-
-        <section class="frame">
-          <h2>Dijkstra's algorithm</h2>
-          <ul>
-            <li><p>Finds shortest path distances from a source in a <strong>weighted graph with non-negative weights</strong></p></li>
-            <li><p>Uses a <strong>min-heap priority queue</strong> storing (distance, vertex) pairs</p></li>
-            <li><p>Steps: init all distances to infinity except source = 0; repeatedly EXTRACT-MIN; relax neighbors; push updated pairs</p></li>
-            <li><p>Vertices are extracted in order of their final shortest distance</p></li>
-            <li><p>When answering a trace question, track two things separately: (1) the vertex extract-min order, and (2) the relaxed distance values after each extraction</p></li>
-          </ul>
-        </section>
-
-        <section class="frame">
-          <h2>BFS vs DFS: summary comparison</h2>
-          <table>
-            <thead>
-              <tr><th>Aspect</th><th>BFS</th><th>DFS</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Data structure</td><td>Queue (FIFO)</td><td>Stack (LIFO) or recursion</td></tr>
-              <tr><td>Visit order</td><td>Level by level</td><td>Deep path first</td></tr>
-              <tr><td>Mark visited</td><td>On enqueue</td><td>On pop (iterative) / on entry (recursive)</td></tr>
-              <tr><td>Finds shortest path?</td><td>Yes (unweighted)</td><td>Not in general</td></tr>
-              <tr><td>Complexity</td><td>O(V + E)</td><td>O(V + E)</td></tr>
-              <tr><td>Application</td><td>Shortest path, level order</td><td>Cycle detection, topological sort</td></tr>
-            </tbody>
-          </table>
         </section>
       </section>
 
-      <!-- Quick Reference -->
       <section>
-        <section class="title-slide slide level1"><h1>Quick Reference</h1></section>
-
-        <section class="frame">
-          <h2>Complexity summary</h2>
-          <table>
-            <thead>
-              <tr><th>Operation</th><th>Complexity</th><th>Key condition</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Array index</td><td>O(1)</td><td>Random access</td></tr>
-              <tr><td>Linked-list prepend</td><td>O(1)</td><td>Update head</td></tr>
-              <tr><td>Linked-list search</td><td>O(n)</td><td>Scan from head</td></tr>
-              <tr><td>Binary search</td><td>O(log n)</td><td>Array must be sorted</td></tr>
-              <tr><td>BST operations</td><td>O(h)</td><td>O(log n) balanced only; O(n) if skewed</td></tr>
-              <tr><td>Heap insert / remove</td><td>O(log n)</td><td>Always; complete tree guarantees height = floor(log n)</td></tr>
-              <tr><td>Heapify</td><td>O(n)</td><td>Bottom-up sift-down</td></tr>
-              <tr><td>Hash table lookup (avg)</td><td>O(1)</td><td>Good hash function, low load</td></tr>
-              <tr><td>BFS / DFS</td><td>O(V + E)</td><td>Adjacency list</td></tr>
-              <tr><td>Merge sort</td><td>Theta(n log n)</td><td>All cases; O(n) extra space</td></tr>
-              <tr><td>Radix sort</td><td>Theta(nk)</td><td>k = digits in the max value = number of rounds</td></tr>
-            </tbody>
-          </table>
+        <section class="title-slide slide level1">
+          <h1>Final Check</h1>
         </section>
 
-        <section class="frame">
-          <h2>Common misconceptions to watch out for</h2>
+        <section id="final-check" class="frame">
+          <h2>A closed-note practice run</h2>
+          <p>Try each task once before checking the Classic practice quiz.</p>
           <ul>
-            <li><p><strong>BST search is NOT always O(log n)</strong>: only O(log n) for balanced trees; O(n) for skewed</p></li>
-            <li><p><strong>Heap is NOT physically a tree</strong>: logically a complete binary tree, physically a flat array</p></li>
-            <li><p><strong>Hash table is NOT an ADT</strong>: it is a concrete data structure implementing the Map/Set ADT</p></li>
-            <li><p><strong>Binary search requires a sorted array</strong>: it does not work on an unsorted array</p></li>
-            <li><p><strong>BFS marks visited on enqueue, not dequeue</strong>: marking on dequeue causes a vertex to be pushed multiple times</p></li>
-            <li><p><strong>delete vs delete[]</strong>: using <code>delete</code> without brackets on an array is undefined behavior</p></li>
-            <li><p><strong>Trees are special graphs</strong>: connected, undirected, and acyclic</p></li>
-            <li><p><strong>Templates are header-only</strong>: no separate <code>.cpp</code></p></li>
-          </ul>
-        </section>
-
-        <section class="frame">
-          <h2>Which ADT / data structure for what purpose?</h2>
-          <ul>
-            <li><p><strong>BFS traversal</strong>: Queue (FIFO, level-by-level)</p></li>
-            <li><p><strong>DFS traversal (iterative)</strong>: Stack (LIFO, deep-path)</p></li>
-            <li><p><strong>Always retrieve min or max efficiently</strong>: Heap / Priority Queue</p></li>
-            <li><p><strong>O(1) average key-value lookup</strong>: Hash table</p></li>
-            <li><p><strong>Sorted access and range queries</strong>: Balanced BST</p></li>
-            <li><p><strong>Sorting a linked list</strong>: Merge sort (no random access needed)</p></li>
-            <li><p><strong>Class with push_back / pop_back / back: which ADT?</strong>: Stack (add and remove at the same end)</p></li>
-            <li><p><strong>Stack to Queue conversion: what to add?</strong>: A <code>tail</code> pointer for O(1) access to both ends</p></li>
+            <li><strong>Write a generic swap.</strong>
+              <ul>
+                <li>Test one pair of integers.</li>
+                <li>Test one pair of doubles.</li>
+              </ul>
+            </li>
+            <li>Record each swap during partitioning.</li>
+            <li>List the buckets visited during quadratic probing.</li>
+            <li><strong>Build a BST from an empty tree.</strong>
+              <ul>
+                <li>Trace a search from the root.</li>
+                <li>Insert a missing key.</li>
+                <li>Print the keys in order.</li>
+                <li>Release every node.</li>
+              </ul>
+            </li>
+            <li>Record each swap during bottom-up heapify.</li>
+            <li><strong>Trace Dijkstra’s algorithm.</strong>
+              <ul>
+                <li>List the vertices in finalization order.</li>
+                <li>Label each vertex with its shortest distance.</li>
+              </ul>
+            </li>
           </ul>
         </section>
       </section>
+
 
     </div>
   </div>
@@ -803,25 +1035,30 @@ void preorder(Node* root) {
   <script src="../_static/revealjs/dist/reveal.js"></script>
   <script src="../_static/revealjs/plugin/notes/notes.js"></script>
   <script src="../_static/revealjs/plugin/highlight/highlight.js"></script>
-  <script src="../_static/revealjs/plugin/math/math.js"></script>
 
   <script>
     var revealjsConfig = new Object();
-    Object.assign(revealjsConfig, {
-      "disableLayout": true,
-      "controls": true,
-      "progress": true,
-      "hash": true,
-      "center": true,
-      "transition": "slide",
-      "slideNumber": true,
-      "scrollActivationWidth": 1,
-      "mouseWheel": false,
-      "width": 960,
-      "height": 540
-    });
-    revealjsConfig.plugins = [RevealNotes, RevealHighlight, RevealMath];
+    Object.assign(revealjsConfig,
+      {
+        "disableLayout": true,
+        "controls": true,
+        "progress": true,
+        "hash": true,
+        "center": true,
+        "transition": "slide",
+        "slideNumber": true,
+        "scrollActivationWidth": null,
+        "mouseWheel": false,
+        "width": 800, "height": 540
+      });
+
+    revealjsConfig.plugins = [
+      RevealNotes, RevealHighlight,
+    ];
+
     Reveal.initialize(revealjsConfig);
   </script>
+
 </body>
+
 </html>
