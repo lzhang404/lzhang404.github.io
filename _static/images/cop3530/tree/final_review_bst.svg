@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 477 312" role="img" aria-labelledby="title desc">
+<title>Binary search tree rooted at 37</title>
+<desc>BST rooted at 37. Its children are 23 and 45. The children of 23 are 12 and 29. The children of 45 are 41 and 56. Node 1 is the left child of 12.</desc>
+<rect x="0" y="0" width="477" height="312" fill="#fff"/>
+<line x1="238.1" y1="51.4" x2="162.9" y2="101.6" stroke="#475569" stroke-width="3.0" stroke-linecap="round" opacity="1.000"/>
+<line x1="278.0" y1="51.3" x2="354.0" y2="101.7" stroke="#475569" stroke-width="3.0" stroke-linecap="round" opacity="1.000"/>
+<line x1="128.5" y1="134.1" x2="94.5" y2="178.9" stroke="#475569" stroke-width="3.0" stroke-linecap="round" opacity="1.000"/>
+<line x1="156.3" y1="135.0" x2="184.7" y2="178.0" stroke="#475569" stroke-width="3.0" stroke-linecap="round" opacity="1.000"/>
+<line x1="361.4" y1="135.4" x2="335.6" y2="177.6" stroke="#475569" stroke-width="3.0" stroke-linecap="round" opacity="1.000"/>
+<line x1="388.1" y1="134.5" x2="419.9" y2="178.5" stroke="#475569" stroke-width="3.0" stroke-linecap="round" opacity="1.000"/>
+<line x1="67.9" y1="218.7" x2="46.1" y2="256.3" stroke="#475569" stroke-width="3.0" stroke-linecap="round" opacity="1.000"/>
+<circle cx="258.0" cy="38.0" r="24.0" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+<text x="258.0" y="38.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0f172a">37</text>
+<circle cx="143.0" cy="115.0" r="24.0" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+<text x="143.0" y="115.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0f172a">23</text>
+<circle cx="374.0" cy="115.0" r="24.0" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+<text x="374.0" y="115.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0f172a">45</text>
+<circle cx="80.0" cy="198.0" r="24.0" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+<text x="80.0" y="198.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0f172a">12</text>
+<circle cx="198.0" cy="198.0" r="24.0" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+<text x="198.0" y="198.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0f172a">29</text>
+<circle cx="323.0" cy="198.0" r="24.0" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+<text x="323.0" y="198.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0f172a">41</text>
+<circle cx="434.0" cy="198.0" r="24.0" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+<text x="434.0" y="198.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0f172a">56</text>
+<circle cx="34.0" cy="277.0" r="24.0" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+<text x="34.0" y="277.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0f172a">1</text>
+</svg>
